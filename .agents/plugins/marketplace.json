@@ -1,0 +1,20 @@
+{
+  "name": "swift-engineering-skills",
+  "interface": {
+    "displayName": "Swift Engineering Skills"
+  },
+  "plugins": [
+    {
+      "name": "swift-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/swift-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

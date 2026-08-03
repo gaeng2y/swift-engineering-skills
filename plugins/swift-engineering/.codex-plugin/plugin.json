@@ -1,0 +1,39 @@
+{
+  "name": "swift-engineering",
+  "version": "0.1.31",
+  "description": "Modern Swift, SwiftUI, and TCA engineering skills for Apple platform development.",
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "homepage": "https://github.com/gaeng2y/swift-engineering-skills",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "swiftui",
+    "ios",
+    "macos",
+    "tca",
+    "composable-architecture",
+    "apple"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swift Engineering",
+    "shortDescription": "Modern Swift, SwiftUI, and TCA guidance",
+    "longDescription": "Build, review, test, and debug Apple platform code with focused Swift engineering skills.",
+    "developerName": "John Rogers",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/gaeng2y/swift-engineering-skills",
+    "defaultPrompt": [
+      "Review this Swift code using the Swift Engineering skills.",
+      "Implement this SwiftUI feature with modern Swift patterns.",
+      "Diagnose this Apple platform build or runtime issue."
+    ]
+  }
+}

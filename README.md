@@ -1,16 +1,16 @@
-# claude-swift-engineering
+# swift-engineering-skills
 
 [![License](https://img.shields.io/badge/license-MIT-green)](#) [![Platform](https://img.shields.io/badge/platform-iOS%2026%2B%20%7C%20macOS-blue)](#)
 
-> Claude Code plugin marketplace for modern Swift/SwiftUI development
+> Claude Code and Codex plugin marketplace for modern Swift/SwiftUI development
 
-A specialized AI toolkit for building professional iOS/macOS features with modern Swift 6.2, TCA (The Composable Architecture), and SwiftUI. This plugin provides ultra-specialized agents that orchestrate planning, implementation, testing, and deployment.
+A specialized AI toolkit for building professional iOS/macOS features with modern Swift 6.2, TCA (The Composable Architecture), and SwiftUI. Both platforms share the same 18 knowledge skills; Claude Code also supports the bundled specialized agents, commands, and optional hooks.
 
 ## Swift Engineering Plugin
 
 The **swift-engineering plugin** is a production-ready toolkit for professional Swift development:
 
-- **12 Ultra-Specialized Agents** — Planning (Opus), implementation (Inherit), utilities (Haiku) with clear handoffs
+- **11 Claude Code Agents** — Planning (Opus), implementation (Inherit), utilities (Haiku) with clear handoffs
 - **TCA Support** — Full workflow from architecture design to testing for The Composable Architecture
 - **Modern Swift 6.2** — iOS 26+ with strict concurrency, async/await, actors, Sendable
 - **Code Quality** — Integrated code review, accessibility compliance, and performance checks
@@ -20,23 +20,32 @@ The **swift-engineering plugin** is a production-ready toolkit for professional 
 
 ### Installation
 
-Add the plugin to Claude Code:
+#### Codex
+
+```bash
+codex plugin marketplace add gaeng2y/swift-engineering-skills
+codex plugin add swift-engineering@swift-engineering-skills
+```
+
+Start a new Codex session after installation. Skills activate automatically when relevant, or explicitly with names such as `$modern-swift` and `$swiftui-patterns`.
+
+#### Claude Code
 
 ```bash
 # Add marketplace source
-/plugin marketplace add https://github.com/johnrogers/claude-swift-engineering
+/plugin marketplace add https://github.com/gaeng2y/swift-engineering-skills
 
 # Install swift-engineering plugin
 /plugin install swift-engineering
 ```
 
-### Hooks (Optional)
+### Claude Code Hooks (Optional)
 
 Enable skill/agent evaluation hooks for better workflow discipline:
 
 ```bash
 # 1. Symlink hooks-scripts to ~/.claude
-ln -s /path/to/claude-swift-engineering/plugins/swift-engineering/hooks-scripts ~/.claude/hooks-scripts
+ln -s /path/to/swift-engineering-skills/plugins/swift-engineering/hooks-scripts ~/.claude/hooks-scripts
 
 # 2. Add to ~/.claude/settings.json
 {
@@ -65,12 +74,12 @@ See [plugins/swift-engineering/README.md](plugins/swift-engineering/README.md) f
 
 ## What's Included
 
-### 12 Specialized Agents
+### 11 Claude Code Agents
 
 | Type | Agents | Responsibility |
 |------|--------|-----------------|
 | **Planning** | @swift-ui-design, @swift-architect, @tca-architect | Architecture decisions (Opus, read-only) |
-| **Implementation** | @tca-engineer, @swift-engineer, @swiftui-specialist, @swift-test-creator, @documentation-generator, @swift-code-reviewer, @swift-modernizer | Code creation and review (Inherit) |
+| **Implementation** | @tca-engineer, @swift-engineer, @swiftui-specialist, @swift-test-creator, @swift-code-reviewer, @swift-modernizer | Code creation and review (Inherit) |
 | **Utilities** | @swift-documenter, @search | API documentation and code search (Haiku) |
 
 ### 18 Knowledge Skills
@@ -82,13 +91,15 @@ Architecture patterns (TCA, SwiftUI, modern Swift, advanced gestures), framework
 ### Repository Structure
 
 ```
-claude-swift-engineering/
-├── .claude-plugin/
-│   └── marketplace.json                    # Marketplace configuration
+swift-engineering-skills/
+├── .agents/plugins/marketplace.json         # Codex marketplace configuration
+├── .claude-plugin/marketplace.json          # Claude Code marketplace configuration
 ├── .github/workflows/                      # CI/CD pipelines
 ├── plugins/
 │   └── swift-engineering/                  # Main plugin
-│       ├── agents/                         # 12 specialized agents
+│       ├── .codex-plugin/plugin.json       # Codex plugin manifest
+│       ├── .claude-plugin/plugin.json      # Claude Code plugin manifest
+│       ├── agents/                         # 11 Claude Code agents
 │       ├── skills/                         # 18 comprehensive skills
 │       ├── hooks-scripts/                  # Hooks system
 │       ├── scripts/                        # Helper utilities
@@ -104,10 +115,10 @@ claude-swift-engineering/
 When making changes, increment the plugin version:
 
 ```bash
-bash plugins/swift-engineering/scripts/bump-plugin-version.sh <new-version>
+bash plugins/swift-engineering/scripts/bump-plugin-version.sh [patch|minor|major]
 ```
 
-This updates version numbers across plugin.json, marketplace.json, and other metadata files.
+This updates both plugin manifests, the Claude Code marketplace, and the plugin README.
 
 #### Adding Agents or Skills
 
@@ -146,7 +157,7 @@ MIT License — See [LICENSE](LICENSE) file for details.
 ## Credits
 
 **Author:** John Rogers
-**Repository:** claude-swift-engineering
+**Repository:** swift-engineering-skills
 **Swift Version:** 6.2+
 **iOS Deployment Target:** 26.0+
 

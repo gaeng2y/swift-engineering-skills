@@ -1,14 +1,14 @@
 # Swift Engineering Plugin
 
-**Version:** 0.1.28
+**Version:** 0.1.31
 
 > ⚠️ **Experimental** — This plugin is actively developed. APIs, agents, and workflows may evolve.
 
-Modern Swift/SwiftUI development toolkit with TCA support for Claude Code. Provides 12 specialized agents and 18 comprehensive skills for planning, implementing, testing, and shipping production iOS/macOS applications.
+Modern Swift/SwiftUI development toolkit with TCA support for Codex and Claude Code. Both platforms share 18 comprehensive skills; Claude Code also provides 11 specialized agents for planning, implementing, testing, and shipping production iOS/macOS applications.
 
 ## Features at a Glance
 
-- **12 specialized agents** — Planning, architecture, implementation, testing, and documentation
+- **11 Claude Code agents** — Planning, architecture, implementation, testing, and documentation
 - **18 comprehensive skills** — Architecture patterns, frameworks, design guidelines, and development tools
 - **Ultra-modern Swift** — iOS 26+, Swift 6.2, strict concurrency, SwiftUI-only
 - **TCA-first architecture** — Separate architect and engineer agents with coordinated handoffs
@@ -66,16 +66,16 @@ Modern Swift/SwiftUI development toolkit with TCA support for Claude Code. Provi
 
 ## Getting Started
 
-1. **Install** this plugin in your Claude Code plugins directory
-2. **Build a feature** by invoking agents in order (start with `@swift-architect` for new features)
-3. **Agents coordinate** through plan files — no manual handoffs needed
-4. **End with code review** via `@swift-code-reviewer` before shipping
+1. **Install** the plugin for [Codex or Claude Code](#installation)
+2. **Codex:** describe the task normally or invoke a skill explicitly, such as `$modern-swift`
+3. **Claude Code:** invoke agents in order, starting with `@swift-architect` for new features
+4. **Verify** the result with the relevant testing and review skills
 
 For detailed workflows and examples, see [Using Agents](#using-agents) section below.
 
 ## Using Agents
 
-This plugin provides ultra-specialized agents that you invoke directly to build features. Each agent has a specific role and understands when to hand off to the next agent in the workflow.
+These agents are available in Claude Code. Each agent has a specific role and understands when to hand off to the next agent in the workflow.
 
 ### Basic Workflow: Building a TCA Feature
 
@@ -155,7 +155,6 @@ For simpler features without complex state management:
 | Code review | `@swift-code-reviewer` | Review the authentication module for security and quality |
 | Modernize code | `@swift-modernizer` | Migrate this legacy code to async/await |
 | Documentation | `@swift-documenter` | Document the public API surface |
-| Project docs | `@documentation-generator` | Create comprehensive project documentation |
 | Fast code search | `@search` | Find all UserDefaults usage in the codebase |
 | Code review | `@swift-code-reviewer` | Review the implementation for quality and security |
 
@@ -196,7 +195,6 @@ Each agent will automatically read the plan, update it with their work, and add 
 | `@swiftui-specialist` | SwiftUI views (declarative only, no business logic) | Inherit |
 | `@swift-test-creator` | Create tests using Swift Testing | Inherit |
 | `@swift-documenter` | Generate API documentation and comments | Haiku |
-| `@documentation-generator` | Generate comprehensive, LLM-optimized project documentation | Inherit |
 | `@swift-code-reviewer` | Review code quality, security, performance | Inherit |
 | `@swift-modernizer` | Migrate legacy patterns to modern Swift | Inherit |
 
@@ -262,12 +260,10 @@ Automates version bumping across plugin metadata files.
 
 Usage:
 ```bash
-bash scripts/bump-plugin-version.sh <new-version>
+bash scripts/bump-plugin-version.sh [patch|minor|major]
 ```
 
-This script updates version numbers in:
-- `.claude-plugin/plugin.json`
-- Any other version-managed files
+This script updates both plugin manifests, the Claude Code marketplace, and this README.
 
 ### Development Rules
 
@@ -284,7 +280,19 @@ Collaborative problem-solving approach for design decisions and complex architec
 
 ## Installation
 
-### Local Development
+### Codex
+
+From the repository root:
+
+```bash
+codex plugin marketplace add gaeng2y/swift-engineering-skills
+codex plugin add swift-engineering@swift-engineering-skills
+```
+
+Start a new Codex session, then describe a Swift task normally or invoke a bundled skill explicitly, for example `$swift-testing`.
+
+### Claude Code
+
 Drop this folder into your Claude Code plugins directory:
 
 ```bash
@@ -433,4 +441,4 @@ This plugin is available under the MIT License. See [LICENSE](LICENSE) file for 
 
 ## Feedback
 
-Report issues or suggest features at the [GitHub repository](https://github.com/johnrogers/claude-swift-engineering/issues).
+Report issues or suggest features at the [GitHub repository](https://github.com/gaeng2y/swift-engineering-skills/issues).
