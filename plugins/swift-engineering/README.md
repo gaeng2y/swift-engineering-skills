@@ -2,445 +2,112 @@
 
 **Version:** 0.2.0
 
-> ⚠️ **Experimental** — This plugin is actively developed. APIs, agents, and workflows may evolve.
+This plugin shares **37 skills** between Codex and Claude Code. The Claude plugin also includes **11 agents** and command files; its hooks require manual configuration. The project is experimental, and agent output still needs review and testing.
 
-Modern Swift/SwiftUI development toolkit with TCA support for Codex and Claude Code. Both platforms share 37 shared skills; Claude Code also provides 11 specialized agents for planning, implementing, testing, and shipping production iOS/macOS applications.
+For installation, updates, removal, and the complete skill catalog, use the [repository guide](../../README.md). This page describes the additional Claude workflows.
 
-## Features at a Glance
+## Choose an installation
 
-- **11 Claude Code agents** — Planning, architecture, implementation, testing, and documentation
-- **37 shared skills** — Architecture patterns, frameworks, design guidelines, and development tools
-- **Project-aware Swift** — Respect the project deployment target, Swift settings, and SwiftUI/UIKit boundaries
-- **TCA-first architecture** — Separate architect and engineer agents with coordinated handoffs
-- **Production-ready** — Built-in code review, testing, and quality assurance workflows
-- **Coordination via plans** — All agents share state through plan files, no manual coordination needed
+| Route | What you get | Instructions |
+|---|---|---|
+| Skills CLI | Shared skill folders for your chosen agents | [npx installation](../../README.md#install-with-npx) |
+| Codex plugin | Shared skills through a Codex marketplace | [Plugin installation](../../README.md#install-as-a-plugin) |
+| Claude plugin | Shared skills, agents, and command files | [Plugin installation](../../README.md#install-as-a-plugin) |
 
-## Table of Contents
+Use one route per agent to avoid duplicate skill entries. Skills CLI copies are removed with `skills remove`; plugin copies are removed with that agent's plugin command. See [uninstall instructions](../../README.md#uninstall-skills).
 
-- [Core Capabilities](#core-capabilities)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Using Agents](#using-agents)
-- [Agents](#agents)
-- [Skills](#skills)
-- [Installation](#installation)
-- [Advanced Features](#advanced-features)
-- [Workflow](#workflow)
-- [Agent Handoff Model](#agent-handoff-model)
-- [Plan File Format](#plan-file-format)
-- [Architecture Conventions](#architecture-conventions)
-- [Model Usage](#model-usage)
-- [Quality Assurance](#quality-assurance)
-- [Contributing](#contributing)
-- [License](#license)
-- [Feedback](#feedback)
+## Use the shared skills
 
-## Core Capabilities
-
-### Planning & Architecture
-- Design features with UI mockups or descriptions
-- Architecture decisions (TCA vs vanilla Swift)
-- TCA-specific design (state, actions, effects, dependencies)
-
-### Implementation
-- Reducers and effects (TCA)
-- Business logic and models (vanilla Swift)
-- SwiftUI views with accessibility
-- Modern async/await patterns
-- Database operations (SQLite, CloudKit sync)
-
-### Quality Assurance
-- Comprehensive testing with Swift Testing
-- Code review (security, performance, HIG compliance)
-- Modernization (legacy to modern Swift conversion)
-- Documentation generation
-
-### Coordination
-- Shared plan files for agent handoffs
-- Automatic status tracking
-- Clear ownership and next steps
-
-## Prerequisites
-
-Shared skills work without a specific MCP server. Some bundled Claude agent workflows reference Sosumi; configure it for those workflows or use available Apple documentation and local SDK interfaces. See the [cross-agent installation guide](../../README.md#compatibility).
-
-## Getting Started
-
-1. **Install** the plugin for [Codex or Claude Code](#installation)
-2. **Codex:** describe the task normally or invoke a skill explicitly, such as `$modern-swift`
-3. **Claude Code:** invoke agents in order, starting with `@swift-architect` for new features
-4. **Verify** the result with the relevant testing and review skills
-
-For detailed workflows and examples, see [Using Agents](#using-agents) section below.
-
-## Using Agents
-
-These agents are available in Claude Code. Each agent has a specific role and understands when to hand off to the next agent in the workflow.
-
-### Basic Workflow: Building a TCA Feature
-
-For a typical feature using The Composable Architecture:
-
-**Step 1: Plan the architecture**
-```
-@swift-architect Design a counter feature with increment/decrement buttons using TCA
-```
-This creates a plan file at `docs/plans/counter.md` with architecture decisions.
-
-**Step 2: Design TCA architecture**
-```
-@tca-architect Design the state, actions, and effects for the counter based on the plan
-```
-Updates the plan with TCA-specific design details.
-
-**Step 3: Implement the reducer**
-```
-@tca-engineer Implement the counter reducer and effects following the TCA design
-```
-Creates the actual Reducer implementation.
-
-**Step 4: Create SwiftUI views**
-```
-@swiftui-specialist Create the counter view that displays the state and handles actions
-```
-Implements the UI without mixing in business logic.
-
-**Step 5: Write tests**
-```
-@swift-test-creator Write comprehensive tests for the counter using Swift Testing
-```
-Creates test files with test cases.
-
-**Step 6: Code review and verification**
-```
-@swift-code-reviewer Review the implementation for quality, security, and performance
-```
-Verifies code meets project standards before shipping.
-
-### Alternative Workflow: Vanilla Swift Feature (No TCA)
-
-For simpler features without complex state management:
-
-**Step 1: Plan architecture**
-```
-@swift-architect Design a calculator utility (vanilla Swift, no UI)
-```
-
-**Step 2: Implement core logic**
-```
-@swift-engineer Implement the calculator logic following the plan
-```
-
-**Step 3: Write tests**
-```
-@swift-test-creator Write tests for the calculator using Swift Testing
-```
-
-**Step 4: Code review**
-```
-@swift-code-reviewer Review the implementation for quality and performance
-```
-
-### Common Tasks by Agent
-
-| Task | Agent | Example |
-|------|-------|---------|
-| Analyze UI mockups/screenshots | `@swift-ui-design` | Analyze this design mockup and create UI specifications |
-| Plan new features | `@swift-architect` | Plan a user authentication system |
-| Design TCA architecture | `@tca-architect` | Design state/actions/effects for authentication |
-| Implement TCA features | `@tca-engineer` | Implement the authentication reducer |
-| Implement vanilla Swift | `@swift-engineer` | Implement the Settings model and persistence |
-| Build SwiftUI views | `@swiftui-specialist` | Create the authentication UI following the design |
-| Create tests | `@swift-test-creator` | Write tests for the authentication flow |
-| Code review | `@swift-code-reviewer` | Review the authentication module for security and quality |
-| Modernize code | `@swift-modernizer` | Migrate this legacy code to async/await |
-| Documentation | `@swift-documenter` | Document the public API surface |
-| Fast code search | `@search` | Find all UserDefaults usage in the codebase |
-| Code review | `@swift-code-reviewer` | Review the implementation for quality and security |
-
-### Plan File Coordination
-
-All agents coordinate through a shared plan file at `docs/plans/<feature-name>.md`. This file:
-- Records architecture decisions (created by `@swift-architect`)
-- Tracks implementation status
-- Contains handoff notes from each agent to the next
-- Ensures continuity across agent handoffs
-
-Each agent will automatically read the plan, update it with their work, and add notes for the next agent.
-
-### Key Principles
-
-- **Start with `@swift-architect`** for new features to get architecture decisions
-- **Use `@swift-ui-design`** if you have mockups or screenshots to analyze
-- **Choose your path** — TCA for complex state, vanilla Swift for simpler features
-- **Always end with `@swift-code-reviewer`** to verify quality before shipping
-- **Agents coordinate via plan files** — No manual handoff needed, just invoke the next agent
-
-## Agents
-
-### Planning Agents (Opus, READ-ONLY)
-
-| Agent | Purpose | Model |
-|-------|---------|-------|
-| `@swift-ui-design` | Analyze mockups OR descriptions into UI specifications | Opus |
-| `@swift-architect` | Architecture decisions (TCA vs vanilla, persistence) | Opus |
-| `@tca-architect` | TCA-specific design (state, actions, dependencies) | Opus |
-
-### Implementation Agents (Inherit)
-
-| Agent | Purpose | Model |
-|-------|---------|-------|
-| `@tca-engineer` | TCA implementation (reducers, effects) | Inherit |
-| `@swift-engineer` | Vanilla Swift implementation (models, services) | Inherit |
-| `@swiftui-specialist` | SwiftUI views (declarative only, no business logic) | Inherit |
-| `@swift-test-creator` | Create tests using Swift Testing | Inherit |
-| `@swift-documenter` | Generate API documentation and comments | Haiku |
-| `@swift-code-reviewer` | Review code quality, security, performance | Inherit |
-| `@swift-modernizer` | Migrate legacy patterns to modern Swift | Inherit |
-
-### Utility Agents (Haiku)
-
-| Agent | Purpose | Model |
-|-------|---------|-------|
-| `@search` | Fast code search to prevent grep noise from polluting context | Haiku |
-
-## Skills
-
-See the [complete 37-skill catalog](../../README.md#skill-catalog), including the new persistence, system integration, quality, security, and delivery skills. The original 17 skills are summarized below.
-
-### Architecture & Patterns
-| Skill | Purpose |
-|-------|---------|
-| `composable-architecture` | TCA patterns, reducers, effects, testing, performance |
-| `swiftui-patterns` | iOS 17+ SwiftUI (@Observable, @Bindable, navigation, accessibility) |
-| `swiftui-advanced` | Advanced gestures, adaptive layout, architecture decisions |
-| `modern-swift` | Swift 6.2 concurrency (async/await, actors, @MainActor, Sendable) |
-
-### Frameworks & Libraries
-| Skill | Purpose |
-|-------|---------|
-| `sqlite-data` | SQLiteData library (@Table, migrations, CloudKit sync) |
-| `grdb` | GRDB direct SQLite access (complex queries, performance) |
-| `storekit` | StoreKit 2 in-app purchases and subscriptions |
-| `foundation-models` | Apple on-device AI (iOS 26+, summarization, extraction) |
-| `swift-networking` | Network.framework (TCP/UDP, custom protocols) |
-
-### Platform & Design
-| Skill | Purpose |
-|-------|---------|
-| `ios-hig` | Apple Human Interface Guidelines (accessibility, dark mode, haptics) |
-| `ios-26-platform` | iOS 26 features (Liquid Glass, new APIs, backward compatibility) |
-| `haptics` | Haptic feedback (UIFeedbackGenerator, Core Haptics, AHAP patterns) |
-| `localization` | Internationalization (String Catalogs, pluralization, RTL) |
-
-### Development Tools
-| Skill | Purpose |
-|-------|---------|
-| `swift-testing` | Swift Testing framework (@Test, parameterized tests, async) |
-| `swift-style` | Code style conventions (naming, golden path, organization) |
-| `swift-diagnostics` | Systematic debugging (navigation, build issues, memory) |
-| `generating-swift-package-docs` | Generate API docs for Swift package dependencies |
-
-## Advanced Features
-
-### Helper Scripts
-
-**get-recent-simulator.sh**
-
-Gets the most recent iOS simulator available for Xcode builds.
-
-Usage:
-```bash
-bash scripts/get-recent-simulator.sh
-```
-
-Used by build automation to select the correct simulator for testing.
-
-**bump-plugin-version.sh**
-
-Automates version bumping across plugin metadata files.
-
-Usage:
-```bash
-bash scripts/bump-plugin-version.sh [patch|minor|major]
-```
-
-This script updates both plugin manifests, the Claude Code marketplace, and this README.
-
-### Development Rules
-
-**five-whys.md**
-
-Root cause analysis technique for debugging complex issues:
-- Structured approach to dig deeper into problems
-- Leads to systemic improvements rather than symptoms
-- Useful for understanding agent failures and design decisions
-
-**thinking-partner.md**
-
-Collaborative problem-solving approach for design decisions and complex architecture questions.
-
-## Installation
-
-For npm-based installation and agent selection, see the [npx guide](../../README.md#install-with-npx). Skills installed this way do not include Claude agents or hooks.
-
-### Codex
-
-From the repository root:
-
-```bash
-codex plugin marketplace add gaeng2y/swift-engineering-skills
-codex plugin add swift-engineering@swift-engineering-skills
-```
-
-Start a new Codex session, then describe a Swift task normally or invoke a bundled skill explicitly, for example `$swift-testing`.
-
-### Claude Code
-
-Install through the existing marketplace:
+In Codex, start a new session in the target project and describe a task or invoke a skill:
 
 ```text
-/plugin marketplace add https://github.com/gaeng2y/swift-engineering-skills
-/plugin install swift-engineering@claude-swift-engineering
+$urlsession-networking Trace cancellation and authentication through this request.
+$swift-testing Add a focused regression test for the behavior we just changed.
 ```
 
-### Configuration
-Before using agents, ensure the **Sosumi MCP Server** is configured in your Claude Code settings for Apple documentation lookup.
+The [37-skill catalog](../../README.md#skill-catalog) covers SwiftUI, concurrency, persistence, networking, system integrations, accessibility, testing, security, and delivery. Shared skills do not depend on Claude agent handoffs or a particular model.
 
-Optional: Configure hooks for git automation. See [hooks-scripts/README.md](hooks-scripts/README.md) for details.
+## Claude agents
 
-### First Run
-1. Navigate to your Swift project directory
-2. Invoke an agent: `@swift-architect Design a new feature`
-3. Agent creates a plan file at `docs/plans/<feature-name>.md`
-4. Each subsequent agent updates the plan and adds handoff notes
+These names and model settings come from the bundled agent files. `inherit` uses the parent session's model; `opus` and `haiku` are Claude model aliases, not Codex settings.
 
-## Workflow
+| Agent | Purpose | Model |
+|---|---|---|
+| [swift-ui-design](agents/swift-ui-design.md) | Analyze designs and plan UI behavior | opus |
+| [swift-architect](agents/swift-architect.md) | Plan feature boundaries, persistence, and implementation | opus |
+| [tca-architect](agents/tca-architect.md) | Design TCA state, actions, effects, and dependencies | opus |
+| [tca-engineer](agents/tca-engineer.md) | Implement TCA features | inherit |
+| [swift-engineer](agents/swift-engineer.md) | Implement models, services, and other Swift logic | inherit |
+| [swiftui-specialist](agents/swiftui-specialist.md) | Implement SwiftUI views | inherit |
+| [swift-test-creator](agents/swift-test-creator.md) | Write Swift Testing unit and integration tests | inherit |
+| [swift-code-reviewer](agents/swift-code-reviewer.md) | Review correctness, security, performance, and UI conventions | inherit |
+| [swift-modernizer](agents/swift-modernizer.md) | Migrate existing Swift patterns | inherit |
+| [swift-documenter](agents/swift-documenter.md) | Write API and project documentation | haiku |
+| [search](agents/search.md) | Search code and return focused results | haiku |
 
-```
-UI description/mockup? ──yes──► @swift-ui-design (Opus)
-        │                              │
-        no                             │
-        │◄──────────────────────────────
-        ▼
-   @swift-architect (Opus)  →  docs/plans/<feature>.md
-        │
-        ├── TCA chosen ──► @tca-architect (Opus) ──► @tca-engineer (Inherit)
-        │                                                    │
-        └── Vanilla chosen ───────────────► @swift-engineer (Inherit)
-                                                    │
-                                                    ▼
-                                          @swiftui-specialist (Inherit)
-                                                    │
-                                                    ▼
-                                         @swift-test-creator (Inherit)
-                                                    │
-                                                    ▼
-                                       @swift-code-reviewer (Inherit)
-                                                    │
-                                                    ▼
-                                        @swift-documenter (optional)
+Ask Claude to use the relevant agent, for example:
+
+```text
+Use the swift-engineering:swift-architect agent to plan this feature.
+Keep the existing persistence engine and do not edit implementation files.
 ```
 
-## Agent Handoff Model
+See [Claude's subagent documentation](https://code.claude.com/docs/en/sub-agents) for delegation behavior. Planning agents are instructed not to modify implementation files; review their tool access separately if you need an enforced read-only boundary.
 
-Each agent knows exactly when to hand off:
+### Example feature workflow
 
-| From | To | Condition |
-|------|----|-----------|
-| @swift-ui-design | @swift-architect | UI analysis complete |
-| @swift-architect | @tca-architect | TCA architecture chosen |
-| @swift-architect | @swift-engineer | Vanilla architecture chosen |
-| @tca-architect | @tca-engineer | TCA design complete |
-| @tca-engineer | @swiftui-specialist | Implementation complete |
-| @swift-engineer | @swiftui-specialist | Implementation complete |
-| @swiftui-specialist | @swift-test-creator | Views complete |
-| @swift-test-creator | @swift-code-reviewer | Tests written |
-| @swift-code-reviewer | @swift-documenter | Code review complete |
+Choose the steps needed for the task. The plugin supplies agent instructions, not an automatic pipeline.
 
-## Plan File Format
+1. Ask `swift-ui-design` to analyze a supplied design, when needed.
+2. Ask `swift-architect` for a plan. For an existing TCA feature, use `tca-architect` for reducer details.
+3. After approving implementation, use `tca-engineer` or `swift-engineer`, and `swiftui-specialist` for the UI.
+4. Use `swift-test-creator` for unit/integration tests and `swift-code-reviewer` for review. Run the relevant build and tests separately.
+5. Use `swift-documenter` when public behavior or APIs need documentation.
 
-All agents share state via a plan file at `docs/plans/<feature-name>.md`:
+If work spans sessions, explicitly request a plan at a path such as `docs/plans/<feature>.md`, and pass it to the next agent. Include the goal, affected files, decisions, completed work, test results, and remaining steps. Agent definitions do not guarantee that a plan file is created or maintained automatically.
 
-```markdown
-# Feature: <FeatureName>
+### Project compatibility
 
-## Status
-- [ ] UI design (@swift-ui-design)
-- [ ] Architecture (@swift-architect)
-- [ ] TCA design (@tca-architect) — if TCA
-- [ ] Implementation (@tca-engineer or @swift-engineer)
-- [ ] Views (@swiftui-specialist)
-- [ ] Tests (@swift-test-creator)
-- [ ] Code review (@swift-code-reviewer)
-- [ ] Documentation (@swift-documenter)
+Several original Claude agents assume iOS 26+, Swift 6.2, SwiftUI, and particular architecture conventions. Read the selected agent before applying it to an older or mixed UIKit/SwiftUI project. State the actual deployment target, architecture, persistence framework, and migration scope in your request.
 
-## MCP Servers
-- **sosumi** — Apple documentation lookup (2025 APIs)
+Some agents also refer to the Sosumi documentation MCP server or an external `programming-swift` skill. Those tools are not included in this repository. Configure them if using that workflow, or explicitly direct the agent to available official documentation and local SDK interfaces.
 
-## Handoff Log
+Keep XCTest for UI automation, performance metrics, and existing tests outside a requested migration. Shared SwiftData, Core Data, and UIKit skills support projects using those frameworks.
 
-### @agent-name (YYYY-MM-DD)
-**Work done:** [Summary]
-**Files created:** [List]
-**Notes for next agent:** [Context]
-**Next:** @agent-name — [Reason]
+## Optional hooks
+
+The two bundled `UserPromptSubmit` scripts print instructions for explicit skill or agent evaluation. They are not enabled by either plugin manifest or by `npx skills`, and they do not perform Git automation.
+
+See [hook setup, validation, and removal](hooks-scripts/README.md). These are legacy Claude prompts; inspect their tool and skill names before enabling them in a current client.
+
+## Repository utilities
+
+Run these from the repository root:
+
+```bash
+# Suggest a simulator identifier. Requires Xcode tools and jq.
+bash plugins/swift-engineering/scripts/get-recent-simulator.sh
+
+# Increment release metadata. Requires jq; changes files.
+bash plugins/swift-engineering/scripts/bump-plugin-version.sh minor
 ```
 
-## Architecture Conventions
+The simulator helper chooses a booted, previously used, or available simulator. Check the returned destination's OS against your target before building; it is not a compatibility check.
 
-These are the original Claude workflow defaults, not requirements for shared skills. Existing project choices and explicit user requirements take precedence.
+The version helper updates the two plugin manifests, the Claude marketplace version, and this README. See [development checks](../../README.md#development) before committing a release.
 
-- **iOS 26.0+** minimum deployment target
-- **Swift 6.2** with strict concurrency checking
-- **SwiftUI only** (no UIKit unless explicitly requested)
-- **TCA** for complex state management, vanilla Swift for simpler features
-- **Persistence:** keep the existing engine; SQLite, SwiftData, and Core Data have focused skills
-- **Testing:** Swift Testing for unit/integration tests; XCTest for UI and performance tests and existing suites
-- **async/await** exclusively (no completion handlers)
+Additional resources:
 
-## Model Usage
+- [five-whys](rules/five-whys.md): root-cause analysis prompts.
+- [thinking-partner](rules/thinking-partner.md): design discussion prompts.
+- [command files](commands/): Claude session snapshot and reflection instructions.
 
-| Model | Agents | Rationale |
-|-------|--------|-----------|
-| Opus | @swift-architect, @swift-ui-design, @tca-architect | Best reasoning for architecture decisions |
-| Inherit | Implementation agents (engineer, test, review, modernizer, docs) | Balanced quality and cost (uses parent session model) |
-| Haiku | @search, @swift-documenter | Fast, efficient for mechanical tasks |
+## Contributing and validation
 
-## Quality Assurance
+Keep agent names, descriptions, tool access, model settings, and referenced resources consistent with their actual role. Verify any changed workflow in the target client and report what ran. Metadata checks alone do not prove agent behavior or Swift runtime correctness.
 
-### Validation Checklist
-
-When modifying agents or skills:
-
-- [ ] All agents have `name`, `description`, `tools`, `model` fields
-- [ ] Planning agents (`@swift-architect`, `@swift-ui-design`, `@tca-architect`) are Opus
-- [ ] Implementation agents use Inherit (allows cost-effective scaling with session model)
-- [ ] Utility agents (`@search`, `@swift-documenter`) are Haiku
-- [ ] Planning agents have explicit no-modify constraints
-- [ ] All handoffs are documented in Agent Handoff Model
-- [ ] All skill references exist in `skills/` directory
-
-## Contributing
-
-Contributions are welcome! Areas of focus:
-
-- **New agents** — Specialized agents for underserved tasks
-- **Skill enhancements** — Additional frameworks, patterns, or design guidance
-- **Bug fixes** — Issues, regressions, or edge cases in existing agents
-- **Documentation** — Clarity, examples, or new guides
-- **Testing** — Verify agent workflows work end-to-end
-
-Please ensure:
-- Agents follow the established [specification](#agents)
-- Skills adhere to [writing-skills best practices](https://github.com/anthropics/claude-code/blob/main/docs/skills.md)
-- Changes are tested with actual Swift projects
-- Documentation is updated
+Follow the [repository contribution guidance](../../README.md#development) and [source/license notes](../../docs/source-review.md). Report issues in the [GitHub repository](https://github.com/gaeng2y/swift-engineering-skills/issues).
 
 ## License
 
-This plugin is available under the MIT License. See [LICENSE](LICENSE) file for details.
-
-## Feedback
-
-Report issues or suggest features at the [GitHub repository](https://github.com/gaeng2y/swift-engineering-skills/issues).
+[MIT](../../LICENSE). Original toolkit by John Rogers.

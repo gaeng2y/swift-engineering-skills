@@ -1,25 +1,26 @@
-# Claude Code Hooks
+# Optional Claude Code hooks
 
-This directory contains hook scripts that enhance Claude Code's behavior.
+These scripts add skill-selection or agent-selection instructions to Claude Code's `UserPromptSubmit` context. They are **not installed or enabled automatically**, do not apply to Codex, and do not run Git commands.
 
-## Quick Setup
+| Script | Purpose |
+|---|---|
+| [skill-forced-eval-hook.sh](UserPromptSubmit/skill-forced-eval-hook.sh) | Ask Claude to evaluate and activate relevant skills before implementation |
+| [agent-forced-eval-hook.sh](UserPromptSubmit/agent-forced-eval-hook.sh) | Ask Claude to evaluate and delegate work to relevant agents |
 
-### Step 1: Symlink hooks-scripts to your .claude directory
+The scripts contain legacy tool and skill names. Review them against the tools available in your Claude session before enabling them. Their output is prompt guidance, not a guarantee that evaluation or delegation occurs.
+
+## Set up
+
+Use a stable local checkout. From the repository root:
 
 ```bash
-# From the swift-engineering plugin directory
-ln -s $(pwd)/hooks-scripts ~/.claude/hooks-scripts
+mkdir -p "$HOME/.claude"
+ln -s "$PWD/plugins/swift-engineering/hooks-scripts" "$HOME/.claude/hooks-scripts"
 ```
 
-Or if you know the full path:
+If `~/.claude/hooks-scripts` already exists, inspect it and choose a different link name if necessary. Do not replace an existing directory or link without checking what uses it.
 
-```bash
-ln -s /path/to/claude-swift-engineering/plugins/swift-engineering/hooks-scripts ~/.claude/hooks-scripts
-```
-
-### Step 2: Add hooks to ~/.claude/settings.json
-
-Edit your `~/.claude/settings.json` and add the UserPromptSubmit hook to the `hooks` section:
+Merge this example into `~/.claude/settings.json`, preserving your existing settings and hook entries:
 
 ```json
 {
@@ -29,7 +30,7 @@ Edit your `~/.claude/settings.json` and add the UserPromptSubmit hook to the `ho
         "hooks": [
           {
             "type": "command",
-            "command": "cat ~/.claude/hooks-scripts/UserPromptSubmit/skill-forced-eval-hook.sh"
+            "command": "bash \"$HOME/.claude/hooks-scripts/UserPromptSubmit/skill-forced-eval-hook.sh\""
           }
         ]
       }
@@ -38,29 +39,31 @@ Edit your `~/.claude/settings.json` and add the UserPromptSubmit hook to the `ho
 }
 ```
 
-If you already have other hooks defined, just add the `UserPromptSubmit` entry alongside them.
+To enable agent evaluation as well, add another command entry for `agent-forced-eval-hook.sh`. Run these shell scripts with `bash`; using `cat` prints their shell wrapper as well as the intended instructions.
 
-## Available Hooks
+This example configures a user-level hook for all Claude projects. For project-specific configuration, see [Claude's hooks reference](https://code.claude.com/docs/en/hooks).
 
-### UserPromptSubmit: skill-forced-eval-hook.sh
+## Verify
 
-**Purpose:** Forces explicit skill evaluation before implementation.
+Inspect the output without starting an agent workflow:
 
-**What it does:**
-- Requires you to evaluate each available skill (YES/NO)
-- Ensures you activate relevant skills via the Skill tool
-- Prevents skipping directly to implementation
+```bash
+bash "$HOME/.claude/hooks-scripts/UserPromptSubmit/skill-forced-eval-hook.sh"
+```
 
-**Activation sequence (enforced by hook):**
-1. **EVALUATE** — For each skill: `[skill-name] - YES/NO - [reason]`
-2. **ACTIVATE** — Use `Skill(skill-name)` for each YES
-3. **IMPLEMENT** — Only after activation is complete
+Then start a new Claude session and verify the configured hook runs on prompt submission. A successful shell invocation only checks that the prompt text can be emitted.
 
-## How Hooks Work
+## Remove
 
-When a hook is configured:
-1. Claude Code executes the hook command before processing user input
-2. The command output is displayed as instructions
-3. You must follow the instructions before proceeding
+1. Remove only the command entries you added from the matching settings file. Preserve other hooks and settings.
+2. If you created the symlink above, verify its target with `readlink "$HOME/.claude/hooks-scripts"`, then remove that link:
 
-The hook ensures discipline around skill selection and prevents jumping to implementation without evaluating available tools.
+   ```bash
+   unlink "$HOME/.claude/hooks-scripts"
+   ```
+
+3. Start a new Claude session and check that the hook no longer runs.
+
+Removing a plugin or running `skills remove` does not undo these manual settings. Removing the symlink does not delete the source checkout.
+
+See the [plugin guide](../README.md) and [installation guide](../../../README.md#install-with-npx) for the shared skills.

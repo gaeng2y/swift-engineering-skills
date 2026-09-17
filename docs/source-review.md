@@ -1,6 +1,6 @@
 # Source review and coverage
 
-Reviewed on 2026-09-17. This repository keeps the original 17 skills and adds 20 focused skills. New skill text is original; community repositories were used to identify missing topics, not copied wholesale.
+Review date: 2026-09-17. Release 0.2.0 keeps the original 17 skills and adds 20 focused skills. New skill text is original; community repositories were used to identify missing topics, not copied wholesale. This page records the expansion's sources and scope; use the [README](../README.md) for installation and removal.
 
 ## References reviewed
 
@@ -36,8 +36,12 @@ Each added skill has a specific trigger, task-specific decisions, failure cases,
 
 ## Installation and validation boundaries
 
-The Codex marketplace and manifest existed before this change. They are reused rather than replaced. Shared skills do not translate Claude's agent model selection, handoffs, or hooks into Codex configuration. The npx route installs skill folders and bundled resources, not a plugin registration.
+The Codex marketplace and manifest predate 0.2.0 and are reused. Shared skills do not translate Claude's agent model selection, handoffs, or hooks into Codex configuration. The npx route installs skill folders and bundled resources, not a plugin registration. Claude hooks require separate manual setup and removal.
 
 Repository checks cover frontmatter, names, descriptions, local resource portability, catalog consistency, and distribution version alignment. The regression test deliberately breaks a reference, description, and skill path to check failure detection. CI also installs all skills into a temporary Codex project and compares bundled file contents.
 
-Remote GitHub installation requires these changes to be pushed. No npm publish is needed. No live Swift app, device, or model-behavior evaluation is implied by packaging checks.
+The README pins examples to the tested Skills CLI 1.5.26. Project installation is relative to the current directory, with a `skills-lock.json` record; global installation uses a separate record. A project install run from the home directory can occupy the same shared skills directory as a global install. Removal must use the original scope.
+
+The full-bundle removal example names this release's 37 skills explicitly. It removes those names across agents in the selected scope, without selecting unrelated skill names. Keep that list aligned with the catalog when changing the bundle.
+
+Remote GitHub installation uses pushed repository contents. Local-checkout installation is available before publishing; no npm publish is needed. No live Swift app, device, or model-behavior evaluation is implied by packaging checks.
