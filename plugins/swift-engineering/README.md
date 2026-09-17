@@ -1,16 +1,16 @@
 # Swift Engineering Plugin
 
-**Version:** 0.1.31
+**Version:** 0.2.0
 
 > ⚠️ **Experimental** — This plugin is actively developed. APIs, agents, and workflows may evolve.
 
-Modern Swift/SwiftUI development toolkit with TCA support for Codex and Claude Code. Both platforms share 18 comprehensive skills; Claude Code also provides 11 specialized agents for planning, implementing, testing, and shipping production iOS/macOS applications.
+Modern Swift/SwiftUI development toolkit with TCA support for Codex and Claude Code. Both platforms share 37 shared skills; Claude Code also provides 11 specialized agents for planning, implementing, testing, and shipping production iOS/macOS applications.
 
 ## Features at a Glance
 
 - **11 Claude Code agents** — Planning, architecture, implementation, testing, and documentation
-- **18 comprehensive skills** — Architecture patterns, frameworks, design guidelines, and development tools
-- **Ultra-modern Swift** — iOS 26+, Swift 6.2, strict concurrency, SwiftUI-only
+- **37 shared skills** — Architecture patterns, frameworks, design guidelines, and development tools
+- **Project-aware Swift** — Respect the project deployment target, Swift settings, and SwiftUI/UIKit boundaries
 - **TCA-first architecture** — Separate architect and engineer agents with coordinated handoffs
 - **Production-ready** — Built-in code review, testing, and quality assurance workflows
 - **Coordination via plans** — All agents share state through plan files, no manual coordination needed
@@ -62,7 +62,7 @@ Modern Swift/SwiftUI development toolkit with TCA support for Codex and Claude C
 
 ## Prerequisites
 
-**Sosumi MCP Server** — Required for Apple documentation lookup. Agents use this to verify modern API usage (2025). Configure in your Claude Code settings before using this plugin.
+Shared skills work without a specific MCP server. Some bundled Claude agent workflows reference Sosumi; configure it for those workflows or use available Apple documentation and local SDK interfaces. See the [cross-agent installation guide](../../README.md#compatibility).
 
 ## Getting Started
 
@@ -206,6 +206,8 @@ Each agent will automatically read the plan, update it with their work, and add 
 
 ## Skills
 
+See the [complete 37-skill catalog](../../README.md#skill-catalog), including the new persistence, system integration, quality, security, and delivery skills. The original 17 skills are summarized below.
+
 ### Architecture & Patterns
 | Skill | Purpose |
 |-------|---------|
@@ -280,6 +282,8 @@ Collaborative problem-solving approach for design decisions and complex architec
 
 ## Installation
 
+For npm-based installation and agent selection, see the [npx guide](../../README.md#install-with-npx). Skills installed this way do not include Claude agents or hooks.
+
 ### Codex
 
 From the repository root:
@@ -293,15 +297,11 @@ Start a new Codex session, then describe a Swift task normally or invoke a bundl
 
 ### Claude Code
 
-Drop this folder into your Claude Code plugins directory:
+Install through the existing marketplace:
 
-```bash
-~/.claude/plugins/swift-engineering/
-```
-
-Then in Claude Code:
-```
-/plugin reload
+```text
+/plugin marketplace add https://github.com/gaeng2y/swift-engineering-skills
+/plugin install swift-engineering@claude-swift-engineering
 ```
 
 ### Configuration
@@ -389,12 +389,14 @@ All agents share state via a plan file at `docs/plans/<feature-name>.md`:
 
 ## Architecture Conventions
 
+These are the original Claude workflow defaults, not requirements for shared skills. Existing project choices and explicit user requirements take precedence.
+
 - **iOS 26.0+** minimum deployment target
 - **Swift 6.2** with strict concurrency checking
 - **SwiftUI only** (no UIKit unless explicitly requested)
 - **TCA** for complex state management, vanilla Swift for simpler features
-- **SQLite** for persistence (never SwiftData)
-- **Swift Testing** framework (no XCTest)
+- **Persistence:** keep the existing engine; SQLite, SwiftData, and Core Data have focused skills
+- **Testing:** Swift Testing for unit/integration tests; XCTest for UI and performance tests and existing suites
 - **async/await** exclusively (no completion handlers)
 
 ## Model Usage
