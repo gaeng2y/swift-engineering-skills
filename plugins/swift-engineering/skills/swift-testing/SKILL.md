@@ -1,15 +1,15 @@
 ---
 name: swift-testing
-description: Use when writing tests with Swift Testing (@Test, #expect, #require), migrating from XCTest, implementing async tests, or parameterizing tests.
+description: "Use when writing tests with Swift Testing (@Test, #expect, #require), migrating from XCTest, implementing async tests, or parameterizing tests."
 ---
 
 # Swift Testing Framework
 
-Modern testing with Swift Testing framework. No XCTest.
+Use Swift Testing for unit and integration tests. Keep XCTest for UI automation, XCTest performance metrics, and existing suites that are outside the requested migration scope.
 
 ## Overview
 
-Swift Testing replaces XCTest with a modern macro-based approach that's more concise, has better async support, and runs tests in parallel by default. The core principle: if you learned XCTest, unlearn it—Swift Testing works differently.
+Swift Testing uses macros and runs tests in parallel by default. It can coexist with XCTest in the same project; avoid mixing their assertions in a single test.
 
 ## References
 
@@ -139,4 +139,4 @@ func testNetworkCall() { }
 
 5. **Not using `async` naturally** — Wrapping async operations in `Task { }` defeats the purpose. Use `async/await` directly in test function signature: `@Test func testAsync() async throws { }`.
 
-6. **Confirmation misuse** — `confirmation` is for verifying callbacks were called. Using it for assertions is wrong. Use `#expect` for assertions, `confirmation` for callback counts.
+6. **Confirmation lifetime** — `confirmation` checks counts when its closure returns; it does not wait for a future callback. Await the operation that causes the event within that closure, or bridge a callback with an appropriate async mechanism. Use `#expect` for value assertions.

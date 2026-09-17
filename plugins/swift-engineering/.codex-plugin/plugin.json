@@ -1,7 +1,7 @@
 {
   "name": "swift-engineering",
-  "version": "0.1.31",
-  "description": "Modern Swift, SwiftUI, and TCA engineering skills for Apple platform development.",
+  "version": "0.2.0",
+  "description": "Swift and Apple platform skills for architecture, UI, persistence, testing, networking, security, and delivery.",
   "author": {
     "name": "John Rogers (@johnrogers)",
     "url": "https://github.com/johnrogers"
@@ -21,7 +21,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Swift Engineering",
-    "shortDescription": "Modern Swift, SwiftUI, and TCA guidance",
+    "shortDescription": "Swift and Apple platform engineering skills",
     "longDescription": "Build, review, test, and debug Apple platform code with focused Swift engineering skills.",
     "developerName": "John Rogers",
     "category": "Developer Tools",

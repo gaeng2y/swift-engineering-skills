@@ -87,7 +87,7 @@ Determine the appropriate architecture:
 - Public CloudKit database
 - Shared CloudKit database
 
-**Never suggest:** SwiftData, Core Data (unless explicitly requested)
+**Existing projects:** Preserve the current persistence engine. SwiftData and Core Data are supported through their focused skills; evaluate migration only when requested or required by the feature.
 
 ## MCP Servers
 
