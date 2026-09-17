@@ -1,8 +1,8 @@
 # Swift Engineering Skills
 
-**37 Swift and Apple platform skills** for Codex CLI, Claude Code, and other [Agent Skills](https://agentskills.io/)-compatible tools. The Claude plugin also includes **11 specialized agents**. Both plugins and the Skills CLI use the same skill folders.
+**37 Swift and Apple platform skills** for Codex CLI, Claude Code, and other [Agent Skills](https://agentskills.io/)-compatible tools. The skills are organized into **6 domain plugins**, with **11 specialized agents** distributed across the Claude plugins. Codex, Claude, and the Skills CLI use the same skill folders.
 
-[Install](#install-with-npx) · [Update](#update-skills) · [Uninstall](#uninstall-skills) · [Plugin installation](#install-as-a-plugin) · [Skill catalog](#skill-catalog) · [Contributing](#development)
+[Install](#install-with-npx) · [Update](#update-skills) · [Uninstall](#uninstall-skills) · [Plugin bundles](#plugin-bundles) · [Plugin installation](#install-as-a-plugin) · [Skill catalog](#skill-catalog) · [Contributing](#development)
 
 ## Install with npx
 
@@ -43,10 +43,19 @@ npx --yes skills@1.5.26 add gaeng2y/swift-engineering-skills --list
 npx --yes skills@1.5.26 add gaeng2y/swift-engineering-skills \
   --agent codex --skill swiftdata app-intents --yes
 
-# Install the bundle for both Codex and Claude Code.
+# Install all skills for both Codex and Claude Code.
 npx --yes skills@1.5.26 add gaeng2y/swift-engineering-skills \
   --agent codex claude-code --skill '*' --yes
 ```
+
+To install a whole domain, use its plugin directory as the source:
+
+```bash
+npx --yes skills@1.5.26 add https://github.com/gaeng2y/swift-engineering-skills/tree/main/plugins/swift-ui \
+  --agent codex --skill '*' --yes
+```
+
+This installs the 8 UI skills. Replace `swift-ui` with another [bundle name](#plugin-bundles) to select a different domain. The original repository-wide command still discovers all 37 skills, and `--skill` names are unchanged.
 
 For a local checkout, replace `gaeng2y/swift-engineering-skills` with its absolute path. Still run the command from the destination project. Local installation works before changes are pushed to GitHub.
 
@@ -66,7 +75,7 @@ Start a new Codex session in your Swift project and try:
 $swiftdata Review the existing model and persistence boundaries. Do not change code yet.
 ```
 
-You can also describe the task normally and let the agent select a relevant skill. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) for supported locations and [the Claude plugin guide](plugins/swift-engineering/README.md) for its additional agents.
+You can also describe the task normally and let the agent select a relevant skill. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) for supported locations and [the Claude plugin guide](docs/claude-workflows.md) for its additional agents.
 
 ## Update skills
 
@@ -109,26 +118,41 @@ To target only one agent, add `--agent codex`; shared folders may remain when an
 
 Run `list` again with the same scope to verify removal, then start a new agent session. Removing installed skills does not delete your source checkout. For a plugin installation, use the plugin removal commands below instead.
 
+## Plugin bundles
+
+Each domain is an independent plugin with its own manifests, README, and install/removal lifecycle. No other Swift plugin is required.
+
+| Plugin | Scope | Skills |
+|---|---|---|
+| [swift-language](plugins/swift-language/README.md) | Swift concurrency, language conventions, and date and number formatting. | 3 |
+| [swift-ui](plugins/swift-ui/README.md) | SwiftUI, UIKit integration, accessibility, focus, HIG, haptics, and localization. | 8 |
+| [swift-architecture](plugins/swift-architecture/README.md) | Feature boundaries, dependency design, TCA, and Claude planning workflows. | 2 |
+| [swift-data](plugins/swift-data/README.md) | SwiftData, Core Data, SQLite, GRDB, and CloudKit synchronization. | 5 |
+| [swift-platform](plugins/swift-platform/README.md) | Networking, App Intents, widgets, background work, media, notifications, StoreKit, and Apple platform APIs. | 10 |
+| [swift-quality](plugins/swift-quality/README.md) | Testing, diagnostics, observability, performance, security, build tools, documentation, and App Store readiness. | 9 |
+
 ## Install as a plugin
 
 Choose either this route or `npx skills` for the same agent to avoid duplicate skill entries. Plugin commands do not manage copies installed by the Skills CLI.
 
 ### Codex CLI
 
-Requires a Codex CLI version that exposes `codex plugin --help`.
+Requires a Codex CLI version that exposes `codex plugin --help`. Register the marketplace once, then install the domains you need:
 
 ```bash
 codex plugin marketplace add gaeng2y/swift-engineering-skills
-codex plugin add swift-engineering@swift-engineering-skills
+codex plugin add swift-language@swift-engineering-skills
+codex plugin add swift-ui@swift-engineering-skills
+codex plugin add swift-architecture@swift-engineering-skills
 ```
 
-To uninstall:
+Also available: `swift-data`, `swift-platform`, and `swift-quality`. To uninstall one bundle:
 
 ```bash
-codex plugin remove swift-engineering@swift-engineering-skills
+codex plugin remove swift-ui@swift-engineering-skills
 ```
 
-For a local marketplace, replace the repository source in the first command with the absolute checkout path. If you also want to unregister the marketplace after uninstalling, use `codex plugin marketplace remove swift-engineering-skills`.
+For a local marketplace, replace the repository source in the first command with the absolute checkout path. To unregister the marketplace after removing its plugins, use `codex plugin marketplace remove swift-engineering-skills`.
 
 ### Claude Code
 
@@ -136,16 +160,38 @@ Run these commands inside Claude Code:
 
 ```text
 /plugin marketplace add https://github.com/gaeng2y/swift-engineering-skills
-/plugin install swift-engineering@claude-swift-engineering
+/plugin install swift-language@claude-swift-engineering
+/plugin install swift-ui@claude-swift-engineering
+/plugin install swift-architecture@claude-swift-engineering
 ```
 
-To uninstall:
+Also available: `swift-data`, `swift-platform`, and `swift-quality`. To uninstall one bundle:
 
 ```text
-/plugin uninstall swift-engineering@claude-swift-engineering
+/plugin uninstall swift-ui@claude-swift-engineering
 ```
 
-The marketplace names differ because the repository preserves its existing Codex and Claude manifests. See the [plugin guide](plugins/swift-engineering/README.md) for agent usage and [optional hook setup and removal](plugins/swift-engineering/hooks-scripts/README.md). Start a new session after plugin changes.
+Marketplace names are unchanged: `swift-engineering-skills` for Codex and `claude-swift-engineering` for Claude. See [Claude workflows](docs/claude-workflows.md) for agent usage and [optional hook setup and removal](plugins/swift-architecture/hooks-scripts/README.md). Start a new session after plugin changes.
+
+### Migrate from the 0.2.0 plugin
+
+The single `swift-engineering` plugin is replaced by the six bundles in 0.3.0. Remove it in the client where you installed it, refresh the registered marketplace, then install the desired bundles above. Install all six to retain all 37 skills.
+
+```bash
+# Codex CLI
+codex plugin remove swift-engineering@swift-engineering-skills
+codex plugin marketplace upgrade swift-engineering-skills
+```
+
+```text
+# Claude Code
+/plugin uninstall swift-engineering@claude-swift-engineering
+/plugin marketplace update claude-swift-engineering
+```
+
+Claude agent and command namespaces now use their owning bundle, for example `swift-architecture:swift-architect` and `/swift-architecture:snapshot`. If you configured the optional hooks, update any checkout paths or symlink targets from `plugins/swift-engineering/hooks-scripts` to `plugins/swift-architecture/hooks-scripts`.
+
+For `npx skills` installations, rerun your original `add` command to refresh the files and installation record. Skill names and the repository source are unchanged; no plugin migration is needed.
 
 ## Compatibility
 
@@ -153,8 +199,8 @@ The marketplace names differ because the repository preserves its existing Codex
 |---|---|---|---|
 | Shared skills and bundled references/scripts | Yes | Yes | Yes |
 | Claude agents and model selection | No | Yes | No |
-| Claude command files | No | Yes | No |
-| Optional Claude hooks | No | Manual setup | No |
+| Claude command files | No | swift-architecture | No |
+| Optional Claude hooks | No | swift-architecture, manual setup | No |
 
 Shared skills do not require a specific MCP server. Some Claude agents refer to Sosumi or external skills; those dependencies are not bundled. Use available documentation tools and official SDK references as appropriate.
 
@@ -162,63 +208,97 @@ Check your project's deployment target, language mode, architecture, and persist
 
 ## Skill catalog
 
+### Swift Language
+
 | Skill | Area |
 |---|---|
-| [app-intents](plugins/swift-engineering/skills/app-intents/SKILL.md) | App Intents |
-| [app-store-readiness](plugins/swift-engineering/skills/app-store-readiness/SKILL.md) | App Store Readiness |
-| [apple-accessibility](plugins/swift-engineering/skills/apple-accessibility/SKILL.md) | Apple Accessibility |
-| [apple-build-tools](plugins/swift-engineering/skills/apple-build-tools/SKILL.md) | Apple Build Tools |
-| [apple-focus](plugins/swift-engineering/skills/apple-focus/SKILL.md) | Focus and Keyboard Navigation |
-| [apple-media](plugins/swift-engineering/skills/apple-media/SKILL.md) | Apple Media |
-| [apple-notifications](plugins/swift-engineering/skills/apple-notifications/SKILL.md) | Apple Notifications |
-| [background-execution](plugins/swift-engineering/skills/background-execution/SKILL.md) | Background Execution |
-| [cloudkit-sync](plugins/swift-engineering/skills/cloudkit-sync/SKILL.md) | CloudKit Synchronization |
-| [composable-architecture](plugins/swift-engineering/skills/composable-architecture/SKILL.md) | The Composable Architecture (TCA) |
-| [core-data](plugins/swift-engineering/skills/core-data/SKILL.md) | Core Data |
-| [foundation-models](plugins/swift-engineering/skills/foundation-models/SKILL.md) | Foundation Models |
-| [generating-swift-package-docs](plugins/swift-engineering/skills/generating-swift-package-docs/SKILL.md) | Swift Package Documentation Generator |
-| [grdb](plugins/swift-engineering/skills/grdb/SKILL.md) | GRDB |
-| [haptics](plugins/swift-engineering/skills/haptics/SKILL.md) | Haptics |
-| [ios-26-platform](plugins/swift-engineering/skills/ios-26-platform/SKILL.md) | iOS 26 Platform |
-| [ios-hig](plugins/swift-engineering/skills/ios-hig/SKILL.md) | iOS Human Interface Guidelines |
-| [localization](plugins/swift-engineering/skills/localization/SKILL.md) | Localization |
-| [modern-swift](plugins/swift-engineering/skills/modern-swift/SKILL.md) | Modern Swift (6.2+) |
-| [sqlite-data](plugins/swift-engineering/skills/sqlite-data/SKILL.md) | SQLite Data |
-| [storekit](plugins/swift-engineering/skills/storekit/SKILL.md) | StoreKit |
-| [swift-architecture](plugins/swift-engineering/skills/swift-architecture/SKILL.md) | Swift Architecture |
-| [swift-diagnostics](plugins/swift-engineering/skills/swift-diagnostics/SKILL.md) | Swift Diagnostics |
-| [swift-formatting](plugins/swift-engineering/skills/swift-formatting/SKILL.md) | Formatting and Calendar Semantics |
-| [swift-networking](plugins/swift-engineering/skills/swift-networking/SKILL.md) | Swift Networking |
-| [swift-observability](plugins/swift-engineering/skills/swift-observability/SKILL.md) | Swift Observability |
-| [swift-performance](plugins/swift-engineering/skills/swift-performance/SKILL.md) | Swift Performance |
-| [swift-security](plugins/swift-engineering/skills/swift-security/SKILL.md) | Swift Security |
-| [swift-style](plugins/swift-engineering/skills/swift-style/SKILL.md) | Swift Style Guide |
-| [swift-testing](plugins/swift-engineering/skills/swift-testing/SKILL.md) | Swift Testing Framework |
-| [swiftdata](plugins/swift-engineering/skills/swiftdata/SKILL.md) | SwiftData |
-| [swiftui-advanced](plugins/swift-engineering/skills/swiftui-advanced/SKILL.md) | SwiftUI Advanced |
-| [swiftui-patterns](plugins/swift-engineering/skills/swiftui-patterns/SKILL.md) | SwiftUI Patterns (iOS 17+) |
-| [uikit-integration](plugins/swift-engineering/skills/uikit-integration/SKILL.md) | UIKit Integration |
-| [urlsession-networking](plugins/swift-engineering/skills/urlsession-networking/SKILL.md) | URLSession HTTP Networking |
-| [widgets-live-activities](plugins/swift-engineering/skills/widgets-live-activities/SKILL.md) | Widgets and Live Activities |
-| [xctest-ui-testing](plugins/swift-engineering/skills/xctest-ui-testing/SKILL.md) | XCTest UI and Performance Testing |
+| [modern-swift](plugins/swift-language/skills/modern-swift/SKILL.md) | Modern Swift (6.2+) |
+| [swift-style](plugins/swift-language/skills/swift-style/SKILL.md) | Swift Style Guide |
+| [swift-formatting](plugins/swift-language/skills/swift-formatting/SKILL.md) | Formatting and Calendar Semantics |
+
+### Swift UI
+
+| Skill | Area |
+|---|---|
+| [swiftui-patterns](plugins/swift-ui/skills/swiftui-patterns/SKILL.md) | SwiftUI Patterns (iOS 17+) |
+| [swiftui-advanced](plugins/swift-ui/skills/swiftui-advanced/SKILL.md) | SwiftUI Advanced |
+| [uikit-integration](plugins/swift-ui/skills/uikit-integration/SKILL.md) | UIKit Integration |
+| [ios-hig](plugins/swift-ui/skills/ios-hig/SKILL.md) | iOS Human Interface Guidelines |
+| [apple-accessibility](plugins/swift-ui/skills/apple-accessibility/SKILL.md) | Apple Accessibility |
+| [apple-focus](plugins/swift-ui/skills/apple-focus/SKILL.md) | Focus and Keyboard Navigation |
+| [haptics](plugins/swift-ui/skills/haptics/SKILL.md) | Haptics |
+| [localization](plugins/swift-ui/skills/localization/SKILL.md) | Localization |
+
+### Swift Architecture
+
+| Skill | Area |
+|---|---|
+| [swift-architecture](plugins/swift-architecture/skills/swift-architecture/SKILL.md) | Swift Architecture |
+| [composable-architecture](plugins/swift-architecture/skills/composable-architecture/SKILL.md) | The Composable Architecture (TCA) |
+
+### Swift Data
+
+| Skill | Area |
+|---|---|
+| [swiftdata](plugins/swift-data/skills/swiftdata/SKILL.md) | SwiftData |
+| [core-data](plugins/swift-data/skills/core-data/SKILL.md) | Core Data |
+| [sqlite-data](plugins/swift-data/skills/sqlite-data/SKILL.md) | SQLite Data |
+| [grdb](plugins/swift-data/skills/grdb/SKILL.md) | GRDB |
+| [cloudkit-sync](plugins/swift-data/skills/cloudkit-sync/SKILL.md) | CloudKit Synchronization |
+
+### Swift Platform
+
+| Skill | Area |
+|---|---|
+| [swift-networking](plugins/swift-platform/skills/swift-networking/SKILL.md) | Swift Networking |
+| [urlsession-networking](plugins/swift-platform/skills/urlsession-networking/SKILL.md) | URLSession HTTP Networking |
+| [app-intents](plugins/swift-platform/skills/app-intents/SKILL.md) | App Intents |
+| [widgets-live-activities](plugins/swift-platform/skills/widgets-live-activities/SKILL.md) | Widgets and Live Activities |
+| [background-execution](plugins/swift-platform/skills/background-execution/SKILL.md) | Background Execution |
+| [apple-notifications](plugins/swift-platform/skills/apple-notifications/SKILL.md) | Apple Notifications |
+| [apple-media](plugins/swift-platform/skills/apple-media/SKILL.md) | Apple Media |
+| [storekit](plugins/swift-platform/skills/storekit/SKILL.md) | StoreKit |
+| [foundation-models](plugins/swift-platform/skills/foundation-models/SKILL.md) | Foundation Models |
+| [ios-26-platform](plugins/swift-platform/skills/ios-26-platform/SKILL.md) | iOS 26 Platform |
+
+### Swift Quality
+
+| Skill | Area |
+|---|---|
+| [swift-testing](plugins/swift-quality/skills/swift-testing/SKILL.md) | Swift Testing Framework |
+| [xctest-ui-testing](plugins/swift-quality/skills/xctest-ui-testing/SKILL.md) | XCTest UI and Performance Testing |
+| [swift-diagnostics](plugins/swift-quality/skills/swift-diagnostics/SKILL.md) | Swift Diagnostics |
+| [swift-observability](plugins/swift-quality/skills/swift-observability/SKILL.md) | Swift Observability |
+| [swift-performance](plugins/swift-quality/skills/swift-performance/SKILL.md) | Swift Performance |
+| [swift-security](plugins/swift-quality/skills/swift-security/SKILL.md) | Swift Security |
+| [apple-build-tools](plugins/swift-quality/skills/apple-build-tools/SKILL.md) | Apple Build Tools |
+| [app-store-readiness](plugins/swift-quality/skills/app-store-readiness/SKILL.md) | App Store Readiness |
+| [generating-swift-package-docs](plugins/swift-quality/skills/generating-swift-package-docs/SKILL.md) | Swift Package Documentation Generator |
 
 ## Development
 
+Place each skill in its owning domain plugin. Keep skill names unique across the repository so the Skills CLI can install all bundles together.
+
 ```text
-.agents/plugins/marketplace.json              Codex marketplace
-.claude-plugin/marketplace.json               Claude marketplace
-plugins/swift-engineering/
+.agents/plugins/marketplace.json              Codex marketplace (6 entries)
+.claude-plugin/marketplace.json               Claude marketplace (6 entries)
+plugins/<bundle>/
   .codex-plugin/plugin.json                   Codex manifest
   .claude-plugin/plugin.json                  Claude manifest
-  skills/<name>/SKILL.md                      Shared skills
-  agents/                                    Claude agents
+  README.md                                  Bundle scope and usage
+  skills/<name>/SKILL.md                      Shared skills and resources
+  agents/                                    Claude agents, where applicable
+plugins/swift-architecture/
   commands/                                  Claude commands
   hooks-scripts/                             Optional Claude hooks
-scripts/validate.py                          Distribution checks
-tests/test_distribution.py                  Packaging regressions
+  rules/                                     Discussion prompts
+plugins/swift-quality/scripts/                Simulator helper
+scripts/validate.py                           Distribution checks
+scripts/verify-install.py                     Isolated Skills CLI install checks
+tests/test_distribution.py                    Packaging regressions
 ```
 
-Run from this repository's root with Python 3.10+ and Node.js 22.20+:
+Run from this repository's root with Python 3.10+, Node.js 22.20+, and `jq`:
 
 ```bash
 python3 -m venv .venv
@@ -227,19 +307,20 @@ python -m pip install -r requirements-dev.txt
 python scripts/validate.py
 python -m unittest discover -s tests
 npx --yes skills@1.5.26 add . --list
+python scripts/verify-install.py
 ```
 
-The validator checks skill metadata, bundled links, the catalog, and plugin versions. Regression tests check failure detection; CI also installs into a temporary Codex project and compares bundled files. These checks do not run Swift apps, device tests, or agent behavior evaluations.
+The validator checks skill metadata, bundled links, catalog ownership, both marketplaces, per-plugin versions, and agent skill preloads. Regression tests check failure detection. The install check installs all 37 skills for Codex and Claude in temporary projects, then each domain separately for Codex, and compares bundled files. It does not install into your personal agent configuration. These checks do not run Swift apps, device tests, or agent behavior evaluations.
 
-For a contribution, keep skills self-contained, give each description a specific activation boundary, and use relative links for bundled resources. Update the catalog and the full-bundle removal list when adding or removing skills. Record sources and license requirements in [source review](docs/source-review.md).
+For a contribution, keep skills self-contained, give each description a specific activation boundary, and use relative links for bundled resources. Update the root catalog, the owning plugin README, and removal lists when adding or removing skills. Record sources and license requirements in [source review](docs/source-review.md).
 
-When preparing a release, the existing helper requires `jq`:
+Each bundle can release independently. To bump one plugin, run the existing helper with its name (`jq` required):
 
 ```bash
-bash plugins/swift-engineering/scripts/bump-plugin-version.sh minor
+bash scripts/bump-plugin-version.sh swift-ui minor
 ```
 
-It updates both plugin versions, the Claude marketplace version, and the plugin README. Pushing makes changes available to remote installers; no npm publish is required.
+It updates that plugin's two manifests, its Claude marketplace version, and its README. Pushing makes changes available to remote installers; no npm publish is required.
 
 ## License and credits
 

@@ -1,0 +1,33 @@
+{
+  "name": "swift-data",
+  "version": "0.3.0",
+  "description": "SwiftData, Core Data, SQLite, GRDB, and CloudKit synchronization.",
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "homepage": "https://github.com/gaeng2y/swift-engineering-skills",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "apple",
+    "data"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swift Data",
+    "shortDescription": "Swift Data skills for Apple platform projects",
+    "longDescription": "SwiftData, Core Data, SQLite, GRDB, and CloudKit synchronization.",
+    "developerName": "John Rogers",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/gaeng2y/swift-engineering-skills",
+    "defaultPrompt": [
+      "Use the Swift Data skills to review the relevant code in this project."
+    ]
+  }
+}

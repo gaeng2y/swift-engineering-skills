@@ -1,0 +1,33 @@
+{
+  "name": "swift-language",
+  "version": "0.3.0",
+  "description": "Swift concurrency, language conventions, and date and number formatting.",
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "homepage": "https://github.com/gaeng2y/swift-engineering-skills",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "apple",
+    "language"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swift Language",
+    "shortDescription": "Swift Language skills for Apple platform projects",
+    "longDescription": "Swift concurrency, language conventions, and date and number formatting.",
+    "developerName": "John Rogers",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/gaeng2y/swift-engineering-skills",
+    "defaultPrompt": [
+      "Use the Swift Language skills to review the relevant code in this project."
+    ]
+  }
+}

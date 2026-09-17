@@ -1,27 +1,175 @@
 {
   "name": "claude-swift-engineering",
   "metadata": {
-    "description": "A marketplace containing Swift plugin(s) related to the Swift engineering craft."
-  },
-  "source": {
-    "source": "github",
-    "repo": "claude-swift-engineering"
+    "description": "Six Swift and Apple platform plugin bundles."
   },
   "owner": {
     "name": "John Rogers"
   },
-  "repository": "https://github.com/johnrogers/",
-  "license": "MIT",
-  "keywords": ["swift", "engineering", "mobile", "ios", "watchos", "software development", "software engineering", "tca"],
   "plugins": [
     {
-      "name": "swift-engineering",
-      "description": "A collection of agents and commands to aid in the planning, implementation, documentation and testing of Swift/TCA code.",
-      "version": "0.2.0",
+      "name": "swift-language",
+      "description": "Swift concurrency, language conventions, and date and number formatting.",
+      "version": "0.3.0",
       "author": {
         "name": "John Rogers (@johnrogers)"
       },
-      "source": "./plugins/swift-engineering",
+      "source": "./plugins/swift-language",
+      "category": "development",
+      "keywords": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "tags": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "strict": false
+    },
+    {
+      "name": "swift-ui",
+      "description": "SwiftUI, UIKit integration, accessibility, focus, HIG, haptics, and localization.",
+      "version": "0.3.0",
+      "author": {
+        "name": "John Rogers (@johnrogers)"
+      },
+      "source": "./plugins/swift-ui",
+      "category": "development",
+      "keywords": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "tags": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "strict": false
+    },
+    {
+      "name": "swift-architecture",
+      "description": "Feature boundaries, dependency design, TCA, and Claude planning workflows.",
+      "version": "0.3.0",
+      "author": {
+        "name": "John Rogers (@johnrogers)"
+      },
+      "source": "./plugins/swift-architecture",
+      "category": "development",
+      "keywords": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "tags": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "strict": false
+    },
+    {
+      "name": "swift-data",
+      "description": "SwiftData, Core Data, SQLite, GRDB, and CloudKit synchronization.",
+      "version": "0.3.0",
+      "author": {
+        "name": "John Rogers (@johnrogers)"
+      },
+      "source": "./plugins/swift-data",
+      "category": "development",
+      "keywords": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "tags": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "strict": false
+    },
+    {
+      "name": "swift-platform",
+      "description": "Networking, App Intents, widgets, background work, media, notifications, StoreKit, and Apple platform APIs.",
+      "version": "0.3.0",
+      "author": {
+        "name": "John Rogers (@johnrogers)"
+      },
+      "source": "./plugins/swift-platform",
+      "category": "development",
+      "keywords": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "tags": [
+        "swift",
+        "apple",
+        "ios",
+        "ipados",
+        "macos",
+        "tvos",
+        "visionos",
+        "watchos"
+      ],
+      "strict": false
+    },
+    {
+      "name": "swift-quality",
+      "description": "Testing, diagnostics, observability, performance, security, build tools, documentation, and App Store readiness.",
+      "version": "0.3.0",
+      "author": {
+        "name": "John Rogers (@johnrogers)"
+      },
+      "source": "./plugins/swift-quality",
       "category": "development",
       "keywords": [
         "swift",

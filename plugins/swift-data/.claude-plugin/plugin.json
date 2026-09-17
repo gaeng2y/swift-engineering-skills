@@ -1,0 +1,16 @@
+{
+  "name": "swift-data",
+  "version": "0.3.0",
+  "description": "SwiftData, Core Data, SQLite, GRDB, and CloudKit synchronization.",
+  "keywords": [
+    "swift",
+    "apple",
+    "data"
+  ],
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills"
+}

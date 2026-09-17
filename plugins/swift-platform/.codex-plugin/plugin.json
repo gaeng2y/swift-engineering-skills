@@ -1,0 +1,33 @@
+{
+  "name": "swift-platform",
+  "version": "0.3.0",
+  "description": "Networking, App Intents, widgets, background work, media, notifications, StoreKit, and Apple platform APIs.",
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "homepage": "https://github.com/gaeng2y/swift-engineering-skills",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "apple",
+    "platform"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swift Platform",
+    "shortDescription": "Swift Platform skills for Apple platform projects",
+    "longDescription": "Networking, App Intents, widgets, background work, media, notifications, StoreKit, and Apple platform APIs.",
+    "developerName": "John Rogers",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/gaeng2y/swift-engineering-skills",
+    "defaultPrompt": [
+      "Use the Swift Platform skills to review the relevant code in this project."
+    ]
+  }
+}

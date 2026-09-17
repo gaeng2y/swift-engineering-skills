@@ -1,0 +1,16 @@
+{
+  "name": "swift-ui",
+  "version": "0.3.0",
+  "description": "SwiftUI, UIKit integration, accessibility, focus, HIG, haptics, and localization.",
+  "keywords": [
+    "swift",
+    "apple",
+    "ui"
+  ],
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills"
+}

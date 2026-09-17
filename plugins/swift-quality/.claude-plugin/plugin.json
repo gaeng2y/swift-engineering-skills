@@ -1,0 +1,16 @@
+{
+  "name": "swift-quality",
+  "version": "0.3.0",
+  "description": "Testing, diagnostics, observability, performance, security, build tools, documentation, and App Store readiness.",
+  "keywords": [
+    "swift",
+    "apple",
+    "quality"
+  ],
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "swift-platform",
+  "version": "0.3.0",
+  "description": "Networking, App Intents, widgets, background work, media, notifications, StoreKit, and Apple platform APIs.",
+  "keywords": [
+    "swift",
+    "apple",
+    "platform"
+  ],
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills"
+}

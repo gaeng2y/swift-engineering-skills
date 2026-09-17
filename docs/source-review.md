@@ -36,9 +36,9 @@ Each added skill has a specific trigger, task-specific decisions, failure cases,
 
 ## Installation and validation boundaries
 
-The Codex marketplace and manifest predate 0.2.0 and are reused. Shared skills do not translate Claude's agent model selection, handoffs, or hooks into Codex configuration. The npx route installs skill folders and bundled resources, not a plugin registration. Claude hooks require separate manual setup and removal.
+Release 0.3.0 organizes the same 37 skills into six domain plugins while preserving the Codex and Claude marketplace names. Each plugin has its own manifests and version; skill contents are unchanged by this reorganization. Shared skills do not translate Claude's agent model selection, handoffs, or hooks into Codex configuration. The npx route installs skill folders and bundled resources, not a plugin registration. Claude hooks require separate manual setup and removal.
 
-Repository checks cover frontmatter, names, descriptions, local resource portability, catalog consistency, and distribution version alignment. The regression test deliberately breaks a reference, description, and skill path to check failure detection. CI also installs all skills into a temporary Codex project and compares bundled file contents.
+Repository checks cover frontmatter, names, descriptions, local resource portability, catalog consistency, and distribution version alignment. The regression test deliberately breaks a reference, description, and skill path to check failure detection. CI also installs all skills into temporary Codex and Claude projects, installs each domain separately for Codex, and compares bundled file contents.
 
 The README pins examples to the tested Skills CLI 1.5.26. Project installation is relative to the current directory, with a `skills-lock.json` record; global installation uses a separate record. A project install run from the home directory can occupy the same shared skills directory as a global install. Removal must use the original scope.
 

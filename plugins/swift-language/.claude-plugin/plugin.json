@@ -1,0 +1,16 @@
+{
+  "name": "swift-language",
+  "version": "0.3.0",
+  "description": "Swift concurrency, language conventions, and date and number formatting.",
+  "keywords": [
+    "swift",
+    "apple",
+    "language"
+  ],
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills"
+}

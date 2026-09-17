@@ -1,0 +1,33 @@
+{
+  "name": "swift-architecture",
+  "version": "0.3.0",
+  "description": "Feature boundaries, dependency design, TCA, and Claude planning workflows.",
+  "author": {
+    "name": "John Rogers (@johnrogers)",
+    "url": "https://github.com/johnrogers"
+  },
+  "homepage": "https://github.com/gaeng2y/swift-engineering-skills",
+  "repository": "https://github.com/gaeng2y/swift-engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "apple",
+    "architecture"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swift Architecture",
+    "shortDescription": "Swift Architecture skills for Apple platform projects",
+    "longDescription": "Feature boundaries, dependency design, TCA, and Claude planning workflows.",
+    "developerName": "John Rogers",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/gaeng2y/swift-engineering-skills",
+    "defaultPrompt": [
+      "Use the Swift Architecture skills to review the relevant code in this project."
+    ]
+  }
+}

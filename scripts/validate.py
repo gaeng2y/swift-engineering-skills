@@ -11,33 +11,39 @@ import yaml
 
 def validate(root):
     root = Path(root).resolve()
-    plugin = root / 'plugins/swift-engineering'
+    plugins = sorted(p for p in (root / 'plugins').iterdir() if p.is_dir())
     errors = []
     try:
-        codex = json.loads((plugin / '.codex-plugin/plugin.json').read_text())
-        claude = json.loads((plugin / '.claude-plugin/plugin.json').read_text())
         marketplace = json.loads((root / '.agents/plugins/marketplace.json').read_text())
         legacy = json.loads((root / '.claude-plugin/marketplace.json').read_text())
-        entry = next(p for p in marketplace['plugins'] if p['name'] == 'swift-engineering')
-        old_entry = next(p for p in legacy['plugins'] if p['name'] == 'swift-engineering')
-        if codex['name'] != plugin.name or claude['name'] != plugin.name:
-            errors.append('Plugin names must match the plugin directory')
-        if codex['skills'] != './skills/':
-            errors.append('Codex must load the shared skills directory')
-        if (root / entry['source']['path']).resolve() != plugin:
-            errors.append('Codex marketplace must resolve to the shared plugin')
-        if (root / old_entry['source']).resolve() != plugin:
-            errors.append('Claude marketplace must resolve to the shared plugin')
-        if len({codex['version'], claude['version'], old_entry['version']}) != 1:
-            errors.append('Plugin and marketplace versions differ')
-        if not re.fullmatch(r'\d+\.\d+\.\d+', codex['version']):
-            errors.append('Expected a numeric release version')
-        if f"**Version:** {codex['version']}" not in (plugin / 'README.md').read_text():
-            errors.append('Plugin README version differs')
+        for label, market in [('Codex', marketplace), ('Claude', legacy)]:
+            if sorted(p['name'] for p in market['plugins']) != [p.name for p in plugins]:
+                errors.append(f'{label} marketplace must list each plugin exactly once')
+        for plugin in plugins:
+            codex = json.loads((plugin / '.codex-plugin/plugin.json').read_text())
+            claude = json.loads((plugin / '.claude-plugin/plugin.json').read_text())
+            entry = next(p for p in marketplace['plugins'] if p['name'] == plugin.name)
+            old_entry = next(p for p in legacy['plugins'] if p['name'] == plugin.name)
+            if codex['name'] != plugin.name or claude['name'] != plugin.name:
+                errors.append(f'{plugin.name}: plugin names must match the directory')
+            if codex['skills'] != './skills/':
+                errors.append(f'{plugin.name}: Codex must load the shared skills directory')
+            if entry['source']['source'] != 'local' or entry['source']['path'] != f'./plugins/{plugin.name}':
+                errors.append(f'{plugin.name}: invalid Codex marketplace source')
+            if old_entry['source'] != f'./plugins/{plugin.name}':
+                errors.append(f'{plugin.name}: invalid Claude marketplace source')
+            if len({codex['version'], claude['version'], old_entry['version']}) != 1:
+                errors.append(f'{plugin.name}: plugin and marketplace versions differ')
+            if not re.fullmatch(r'\d+\.\d+\.\d+', codex['version']):
+                errors.append(f'{plugin.name}: expected a numeric release version')
+            if f"**Version:** {codex['version']}" not in (plugin / 'README.md').read_text():
+                errors.append(f'{plugin.name}: README version differs')
+            if not list((plugin / 'skills').glob('*/SKILL.md')):
+                errors.append(f'{plugin.name}: no skills discovered')
     except (OSError, ValueError, KeyError, StopIteration, TypeError) as exc:
         errors.append(f'Invalid distribution metadata: {exc}')
 
-    files = sorted((plugin / 'skills').glob('*/SKILL.md'))
+    files = sorted((root / 'plugins').glob('*/skills/*/SKILL.md'))
     if not files:
         errors.append('No skills discovered')
     names = set()
@@ -73,10 +79,25 @@ def validate(root):
             # Individual npx installations must retain every linked local resource.
             if not resolved.is_relative_to(path.parent.resolve()) or not resolved.exists():
                 errors.append(f'{label}: missing or non-portable reference {target}')
-    catalog = (root / 'README.md').read_text()
-    listed = set(re.findall(r'\]\(plugins/swift-engineering/skills/([^/]+)/SKILL\.md\)', catalog))
-    if listed != names:
-        errors.append(f'Catalog mismatch: missing {sorted(names-listed)}, stale {sorted(listed-names)}')
+    for plugin in plugins:
+        local_skills = {f'{plugin.name}:{p.parent.name}' for p in (plugin / 'skills').glob('*/SKILL.md')}
+        for agent in (plugin / 'agents').glob('*.md'):
+            try:
+                data = yaml.safe_load(agent.read_text().split('---', 2)[1])
+                preloads = data.get('skills', [])
+                if not isinstance(preloads, list) or any(s not in local_skills for s in preloads):
+                    errors.append(f'{agent.relative_to(root)}: agent preloads must name skills in its own plugin')
+            except (IndexError, AttributeError, TypeError, yaml.YAMLError) as exc:
+                errors.append(f'{agent.relative_to(root)}: invalid agent metadata: {exc}')
+
+        catalog = (plugin / 'README.md').read_text()
+        listed = re.findall(r'\]\(skills/([^/]+)/SKILL\.md\)', catalog)
+        expected = sorted(p.parent.name for p in (plugin / 'skills').glob('*/SKILL.md'))
+        if sorted(listed) != expected:
+            errors.append(f'{plugin.name}: plugin catalog mismatch')
+    listed = re.findall(r'\]\((plugins/[^/]+/skills/[^/]+/SKILL\.md)\)', (root / 'README.md').read_text())
+    if sorted(listed) != sorted(str(p.relative_to(root)) for p in files):
+        errors.append('Catalog mismatch: each skill must link to its owning plugin exactly once')
     return errors
 
 
