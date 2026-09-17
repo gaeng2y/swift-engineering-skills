@@ -1,0 +1,39 @@
+name: Validate skill distribution
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/validate.py
+      - run: python -m unittest discover -s tests
+      - name: Verify npm CLI discovery and Codex installation
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: |
+          npx --yes skills@1.5.26 add . --list
+          test_dir="$(mktemp -d)"
+          cd "$test_dir"
+          npx --yes skills@1.5.26 add "$GITHUB_WORKSPACE" --agent codex --skill '*' --yes --copy
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          source = Path(os.environ['GITHUB_WORKSPACE']) / 'plugins/swift-engineering/skills'
+          installed = Path('.agents/skills')
+          expected = {p.parent.name for p in source.glob('*/SKILL.md')}
+          assert {p.parent.name for p in installed.glob('*/SKILL.md')} == expected
+          for skill in expected:
+              for file in (source / skill).rglob('*'):
+                  if file.is_file():
+                      assert (installed / skill / file.relative_to(source / skill)).read_bytes() == file.read_bytes()
+          print(f'Installed and compared {len(expected)} skills and their bundled resources')
+          PY
