@@ -42,6 +42,10 @@ Repository checks cover frontmatter, names, descriptions, local resource portabi
 
 The README pins examples to the tested Skills CLI 1.5.26. Project installation is relative to the current directory, with a `skills-lock.json` record; global installation uses a separate record. A project install run from the home directory can occupy the same shared skills directory as a global install. Removal must use the original scope.
 
-The full-bundle removal example names this release's 37 skills explicitly. It removes those names across agents in the selected scope, without selecting unrelated skill names. Keep that list aligned with the catalog when changing the bundle.
+The full-bundle removal example names the current catalog’s 43 skills explicitly. It removes those names across agents in the selected scope, without selecting unrelated skill names. Keep that list aligned with the catalog when changing the bundle.
 
 Remote GitHub installation uses pushed repository contents. Local-checkout installation is available before publishing; no npm publish is needed. No live Swift app, device, or model-behavior evaluation is implied by packaging checks.
+
+## Poteto workflow
+
+The maintainer’s five Babyfolio workflows (work, grill, TDD, proof, and simulator verification) inform the six Korean Poteto skills. The final diff review is also available on its own. The simulator guide uses a project-owned feature map so each app supplies its own schemes, routes, accessibility identifiers, and test accounts.

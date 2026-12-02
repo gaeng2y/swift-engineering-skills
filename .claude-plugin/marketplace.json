@@ -1,7 +1,7 @@
 {
   "name": "claude-swift-engineering",
   "metadata": {
-    "description": "Six Swift and Apple platform plugin bundles."
+    "description": "Swift and Apple platform skills and the Poteto development workflow."
   },
   "owner": {
     "name": "John Rogers"
@@ -192,6 +192,16 @@
         "watchos"
       ],
       "strict": false
+    },
+    {
+      "name": "poteto",
+      "version": "0.1.0",
+      "description": "요구사항을 질문으로 다듬고 구현·리뷰한 뒤, 각 동작을 테스트와 실제 화면으로 확인하는 감자 작업 루프.",
+      "author": {
+        "name": "gaeng2y"
+      },
+      "source": "./plugins/poteto",
+      "category": "development"
     }
   ]
 }

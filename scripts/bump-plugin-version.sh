@@ -48,7 +48,11 @@ esac
 NEW_VERSION="$MAJOR.$MINOR.$PATCH"
 
 # Update plugin manifests
-for FILE in "$PLUGIN_FILE" "$CODEX_PLUGIN_FILE"; do
+manifests=("$PLUGIN_FILE" "$CODEX_PLUGIN_FILE")
+if [[ -f "$PLUGIN_DIR/plugin.json" ]]; then
+  manifests+=("$PLUGIN_DIR/plugin.json")
+fi
+for FILE in "${manifests[@]}"; do
   jq --arg version "$NEW_VERSION" '.version = $version' "$FILE" > "$FILE.tmp"
   mv "$FILE.tmp" "$FILE"
 done

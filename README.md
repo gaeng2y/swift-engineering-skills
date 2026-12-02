@@ -1,6 +1,6 @@
 # Swift Engineering Skills
 
-**37 Swift and Apple platform skills** for Codex CLI, Claude Code, and other [Agent Skills](https://agentskills.io/)-compatible tools. The skills are organized into **6 domain plugins**, with **11 specialized agents** distributed across the Claude plugins. Codex, Claude, and the Skills CLI use the same skill folders.
+**43 Swift and Apple platform skills** for Codex CLI, Claude Code, and other [Agent Skills](https://agentskills.io/)-compatible tools. The skills are organized into **6 domain plugins and the Poteto workflow plugin**, with **11 specialized agents** distributed across the Claude plugins. Codex, Claude, and the Skills CLI use the same skill folders.
 
 [Install](#install-with-npx) · [Update](#update-skills) · [Uninstall](#uninstall-skills) · [Plugin bundles](#plugin-bundles) · [Plugin installation](#install-as-a-plugin) · [Skill catalog](#skill-catalog) · [Contributing](#development)
 
@@ -18,7 +18,7 @@ npx --yes skills@1.5.26 add gaeng2y/swift-engineering-skills \
   --agent codex --skill '*' --yes
 ```
 
-This installs all 37 skills into that project's `.agents/skills/` and records them in `skills-lock.json`. The working directory determines the installation location; it does not have to be this repository.
+This installs all 43 skills into that project's `.agents/skills/` and records them in `skills-lock.json`. The working directory determines the installation location; it does not have to be this repository.
 
 **Do not run the project command from your home directory unless that is intentional.** Running it from `~` writes to `~/.agents/skills/`, which Codex also reads across projects, but keeps a project installation record at `~/skills-lock.json`. To remove that installation, run the project removal command from `~`, without `--global`.
 
@@ -55,7 +55,7 @@ npx --yes skills@1.5.26 add https://github.com/gaeng2y/swift-engineering-skills/
   --agent codex --skill '*' --yes
 ```
 
-This installs the 8 UI skills. Replace `swift-ui` with another [bundle name](#plugin-bundles) to select a different domain. The original repository-wide command still discovers all 37 skills, and `--skill` names are unchanged.
+This installs the 8 UI skills. Replace `swift-ui` with another [bundle name](#plugin-bundles) to select a different domain. The original repository-wide command still discovers all 43 skills, and `--skill` names are unchanged.
 
 For a local checkout, replace `gaeng2y/swift-engineering-skills` with its absolute path. Still run the command from the destination project. Local installation works before changes are pushed to GitHub.
 
@@ -93,7 +93,7 @@ npx --yes skills@1.5.26 remove swiftdata app-intents --yes
 ```
 
 <details>
-<summary><strong>Remove all 37 skills from this repository</strong></summary>
+<summary><strong>Remove all 43 skills from this repository</strong></summary>
 
 Run this in the original installation directory. For a global installation, add `--global` before `--yes`.
 
@@ -107,7 +107,8 @@ npx --yes skills@1.5.26 remove \
   swift-diagnostics swift-formatting swift-networking swift-observability \
   swift-performance swift-security swift-style swift-testing swiftdata \
   swiftui-advanced swiftui-patterns uikit-integration urlsession-networking \
-  widgets-live-activities xctest-ui-testing --yes
+  widgets-live-activities xctest-ui-testing \
+  poteto-work poteto-girll poteto-tdd poteto-prove poteto-verify poteto-review --yes
 ```
 
 This removes the listed names from **all agents in the selected scope**, including shared copies, and updates the installation record. Other skill names are left alone. If you installed only a subset, CLI 1.5.26 removes the matching installed names.
@@ -130,6 +131,7 @@ Each domain is an independent plugin with its own manifests, README, and install
 | [swift-data](plugins/swift-data/README.md) | SwiftData, Core Data, SQLite, GRDB, and CloudKit synchronization. | 5 |
 | [swift-platform](plugins/swift-platform/README.md) | Networking, App Intents, widgets, background work, media, notifications, StoreKit, and Apple platform APIs. | 10 |
 | [swift-quality](plugins/swift-quality/README.md) | Testing, diagnostics, observability, performance, security, build tools, documentation, and App Store readiness. | 9 |
+| [poteto](plugins/poteto/README.md) | Korean workflow for planning, test-first development, diff review, evidence, and simulator checks. | 6 |
 
 ## Install as a plugin
 
@@ -146,7 +148,7 @@ codex plugin add swift-ui@swift-engineering-skills
 codex plugin add swift-architecture@swift-engineering-skills
 ```
 
-Also available: `swift-data`, `swift-platform`, and `swift-quality`. To uninstall one bundle:
+Also available: `swift-data`, `swift-platform`, `swift-quality`, and `poteto`. To uninstall one bundle:
 
 ```bash
 codex plugin remove swift-ui@swift-engineering-skills
@@ -165,7 +167,7 @@ Run these commands inside Claude Code:
 /plugin install swift-architecture@claude-swift-engineering
 ```
 
-Also available: `swift-data`, `swift-platform`, and `swift-quality`. To uninstall one bundle:
+Also available: `swift-data`, `swift-platform`, `swift-quality`, and `poteto`. To uninstall one bundle:
 
 ```text
 /plugin uninstall swift-ui@claude-swift-engineering
@@ -175,7 +177,7 @@ Marketplace names are unchanged: `swift-engineering-skills` for Codex and `claud
 
 ### Migrate from the 0.2.0 plugin
 
-The single `swift-engineering` plugin is replaced by the six bundles in 0.3.0. Remove it in the client where you installed it, refresh the registered marketplace, then install the desired bundles above. Install all six to retain all 37 skills.
+The single `swift-engineering` plugin is replaced by the six bundles in 0.3.0. Remove it in the client where you installed it, refresh the registered marketplace, then install the desired bundles above. Install the original six domain bundles to retain all 37 skills.
 
 ```bash
 # Codex CLI
@@ -275,13 +277,24 @@ Check your project's deployment target, language mode, architecture, and persist
 | [app-store-readiness](plugins/swift-quality/skills/app-store-readiness/SKILL.md) | App Store Readiness |
 | [generating-swift-package-docs](plugins/swift-quality/skills/generating-swift-package-docs/SKILL.md) | Swift Package Documentation Generator |
 
+### Poteto
+
+| Skill | Area |
+|---|---|
+| [poteto-work](plugins/poteto/skills/poteto-work/SKILL.md) | Run the full development workflow |
+| [poteto-girll](plugins/poteto/skills/poteto-girll/SKILL.md) | Agree on requirements and verification criteria |
+| [poteto-tdd](plugins/poteto/skills/poteto-tdd/SKILL.md) | Implement a behavior through tests |
+| [poteto-prove](plugins/poteto/skills/poteto-prove/SKILL.md) | Report evidence per requirement |
+| [poteto-verify](plugins/poteto/skills/poteto-verify/SKILL.md) | Verify user flows in the simulator |
+| [poteto-review](plugins/poteto/skills/poteto-review/SKILL.md) | Review the diff against requirements and project rules |
+
 ## Development
 
 Place each skill in its owning domain plugin. Keep skill names unique across the repository so the Skills CLI can install all bundles together.
 
 ```text
-.agents/plugins/marketplace.json              Codex marketplace (6 entries)
-.claude-plugin/marketplace.json               Claude marketplace (6 entries)
+.agents/plugins/marketplace.json              Codex marketplace (7 entries)
+.claude-plugin/marketplace.json               Claude marketplace (7 entries)
 plugins/<bundle>/
   .codex-plugin/plugin.json                   Codex manifest
   .claude-plugin/plugin.json                  Claude manifest
@@ -310,7 +323,7 @@ npx --yes skills@1.5.26 add . --list
 python scripts/verify-install.py
 ```
 
-The validator checks skill metadata, bundled links, catalog ownership, both marketplaces, per-plugin versions, and agent skill preloads. Regression tests check failure detection. The install check installs all 37 skills for Codex and Claude in temporary projects, then each domain separately for Codex, and compares bundled files. It does not install into your personal agent configuration. These checks do not run Swift apps, device tests, or agent behavior evaluations.
+The validator checks skill metadata, bundled links, catalog ownership, both marketplaces, per-plugin versions, and agent skill preloads. Regression tests check failure detection. The install check installs all 43 skills for Codex and Claude in temporary projects, then each domain separately for Codex, and compares bundled files. It does not install into your personal agent configuration. These checks do not run Swift apps, device tests, or agent behavior evaluations.
 
 For a contribution, keep skills self-contained, give each description a specific activation boundary, and use relative links for bundled resources. Update the root catalog, the owning plugin README, and removal lists when adding or removing skills. Record sources and license requirements in [source review](docs/source-review.md).
 
@@ -320,7 +333,7 @@ Each bundle can release independently. To bump one plugin, run the existing help
 bash scripts/bump-plugin-version.sh swift-ui minor
 ```
 
-It updates that plugin's two manifests, its Claude marketplace version, and its README. Pushing makes changes available to remote installers; no npm publish is required.
+It updates that plugin's manifests, its Claude marketplace version, and its README. Pushing makes changes available to remote installers; no npm publish is required.
 
 ## License and credits
 

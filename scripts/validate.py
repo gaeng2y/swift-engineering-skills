@@ -34,6 +34,13 @@ def validate(root):
                 errors.append(f'{plugin.name}: invalid Claude marketplace source')
             if len({codex['version'], claude['version'], old_entry['version']}) != 1:
                 errors.append(f'{plugin.name}: plugin and marketplace versions differ')
+            portable_path = plugin / 'plugin.json'
+            if portable_path.exists():
+                portable = json.loads(portable_path.read_text())
+                if (portable['name'], portable['version'], portable['extensions']['com.openai']['interface']) != (
+                    codex['name'], codex['version'], codex['interface']
+                ):
+                    errors.append(f'{plugin.name}: portable and Codex manifests differ')
             if not re.fullmatch(r'\d+\.\d+\.\d+', codex['version']):
                 errors.append(f'{plugin.name}: expected a numeric release version')
             if f"**Version:** {codex['version']}" not in (plugin / 'README.md').read_text():

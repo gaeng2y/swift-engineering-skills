@@ -68,6 +68,8 @@ class DistributionTest(unittest.TestCase):
                 'plugins/swift-quality/.codex-plugin/plugin.json',
                 'plugins/swift-quality/README.md',
             })
+            subprocess.run(['bash', str(script), 'poteto', 'patch'], check=True, capture_output=True)
+            self.assertEqual(validator.validate(root), [])
 
 
 if __name__ == '__main__':
