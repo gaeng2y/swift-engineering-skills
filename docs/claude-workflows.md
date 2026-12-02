@@ -1,6 +1,6 @@
 # Claude workflows
 
-The [six domain plugins](../README.md#plugin-bundles) distribute 11 Claude agents. Install the bundles needed by the workflow; agent names are qualified by their owning plugin. Codex and `npx skills` load shared skills, not these agent definitions.
+The [six domain plugins](distribution.md#plugin-bundles) distribute 11 Claude agents. Install the bundles needed by the workflow; agent names are qualified by their owning plugin. Codex and `npx skills` load shared skills, not these agent definitions.
 
 ## Claude agents
 
@@ -63,4 +63,4 @@ Use `/swift-architecture:snapshot`, `/swift-architecture:restore-snapshot`, or `
 
 ## Contributing
 
-Keep agent names, descriptions, tool access, model settings, and referenced resources consistent with their actual role. Verify changed workflows in the target client and report what ran. See [repository checks](../README.md#development) and [source/license notes](source-review.md).
+Keep agent names, descriptions, tool access, model settings, and referenced resources consistent with their actual role. Verify changed workflows in the target client and report what ran. See [repository checks](distribution.md#development) and [source/license notes](source-review.md).

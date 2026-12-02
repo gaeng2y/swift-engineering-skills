@@ -66,4 +66,4 @@ Then start a new Claude session and verify the configured hook runs on prompt su
 
 Removing a plugin or running `skills remove` does not undo these manual settings. Removing the symlink does not delete the source checkout.
 
-See the [plugin guide](../README.md) and [installation guide](../../../README.md#install-with-npx) for the shared skills.
+See the [plugin guide](../README.md) and [installation guide](../../../docs/distribution.md#install-with-npx) for the shared skills.

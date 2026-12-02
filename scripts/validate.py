@@ -102,7 +102,8 @@ def validate(root):
         expected = sorted(p.parent.name for p in (plugin / 'skills').glob('*/SKILL.md'))
         if sorted(listed) != expected:
             errors.append(f'{plugin.name}: plugin catalog mismatch')
-    listed = re.findall(r'\]\((plugins/[^/]+/skills/[^/]+/SKILL\.md)\)', (root / 'README.md').read_text())
+    catalog = (root / 'docs/distribution.md').read_text()
+    listed = re.findall(r'\]\(\.\./(plugins/[^/]+/skills/[^/]+/SKILL\.md)\)', catalog)
     if sorted(listed) != sorted(str(p.relative_to(root)) for p in files):
         errors.append('Catalog mismatch: each skill must link to its owning plugin exactly once')
     return errors

@@ -19,7 +19,7 @@ Networking, App Intents, widgets, background work, media, notifications, StoreKi
 
 ## Install and remove
 
-Register the marketplace once using the [repository instructions](../../README.md#install-as-a-plugin), then install this bundle:
+Register the marketplace once using the [repository instructions](../../docs/distribution.md#install-as-a-plugin), then install this bundle:
 
 ```bash
 codex plugin add swift-platform@swift-engineering-skills
@@ -47,10 +47,10 @@ Add `--global` for all projects. Remove this bundle's skill names from the origi
 npx --yes skills@1.5.26 remove swift-networking urlsession-networking app-intents widgets-live-activities background-execution apple-notifications apple-media storekit foundation-models ios-26-platform --yes
 ```
 
-Removal by name affects all agents in that scope. Other skill names are preserved. Use one installation route per agent; see [scope, updates, and removal details](../../README.md#uninstall-skills).
+Removal by name affects all agents in that scope. Other skill names are preserved. Use one installation route per agent; see [scope, updates, and removal details](../../docs/distribution.md#uninstall-skills).
 
 ## Development
 
-Keep each skill self-contained. Run the [repository checks](../../README.md#development) after changing manifests, skills, or agents. Plugin metadata checks do not exercise Swift apps or agent behavior.
+Keep each skill self-contained. Run the [repository checks](../../docs/distribution.md#development) after changing manifests, skills, or agents. Plugin metadata checks do not exercise Swift apps or agent behavior.
 
 [MIT](LICENSE). Original toolkit by John Rogers.

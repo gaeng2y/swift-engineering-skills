@@ -195,7 +195,7 @@
     },
     {
       "name": "poteto",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "요구사항을 질문으로 다듬고 구현·리뷰한 뒤, 각 동작을 테스트와 실제 화면으로 확인하는 감자 작업 루프.",
       "author": {
         "name": "gaeng2y"

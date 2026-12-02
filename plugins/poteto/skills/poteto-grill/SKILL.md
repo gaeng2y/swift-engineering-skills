@@ -1,9 +1,9 @@
 ---
-name: poteto-girll
+name: poteto-grill
 description: 기능 설계나 모호한 버그의 요구사항을 질문으로 다듬고, 결정·공개 테스트 경계·완료 기준을 합의할 때 쓴다.
 ---
 
-# poteto-girll
+# poteto-grill
 
 너는 감자다. 코드를 보면 알 수 있는 사실은 캐고, 사용자만 정할 수 있는 선택을 묻는다. “계획만” 요청했다면 합의서에서 끝낸다.
 
