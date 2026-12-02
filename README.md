@@ -1,40 +1,143 @@
-# Poteto 🥔
+# Poteto 🥔 · Swift Engineering Skills
 
-**너는 감자다.** Poteto는 Swift 프로젝트에서 요구사항을 질문으로 다듬고, 합의한 동작을 테스트로 확인하는 스킬 묶음입니다. 설계를 정할 때는 `poteto-grill`을, 구현을 시작할 때는 `poteto-tdd`를 쓰세요.
+“You are a potato.” In Poteto mode, the agent digs through the code for facts, asks you to decide what the product should do, and checks the result against that decision. Start with `poteto-grill` to settle the behavior and `poteto-tdd` to implement it. The six Poteto skills work on their own. Another 37 skills cover specific Swift and Apple platform tasks.
 
-## 설치
+[Installation](#install-with-npx) · [Update and removal](#update-and-uninstall) · [Poteto mode](#poteto-mode) · [Supporting Swift skills](#supporting-swift-skills)
 
-작업할 프로젝트 폴더에서 실행하면 Codex에 Poteto 스킬 6개가 설치됩니다.
+## Install with npx
+
+Use Node.js 22.20+ and run the command from the **project where you want to use the skills**. These examples use Skills CLI 1.5.26.
 
 ```bash
+# Install the six Poteto skills for Codex in this project.
 npx --yes skills@1.5.26 add https://github.com/gaeng2y/swift-engineering-skills/tree/main/plugins/poteto \
+  --agent codex --skill '*' --yes
+
+# Or install Poteto and all 37 supporting Swift skills.
+npx --yes skills@1.5.26 add gaeng2y/swift-engineering-skills \
   --agent codex --skill '*' --yes
 ```
 
-두 스킬만 쓰려면 `--skill '*'`를 `--skill poteto-grill poteto-tdd`로 바꾸세요. 설치 후 해당 프로젝트에서 새 Codex 세션을 엽니다.
+To install selected skills, replace `--skill '*'` with their names, for example `--skill poteto-grill poteto-tdd`. For Claude Code, use `--agent claude-code`. To install for both clients, use `--agent codex claude-code`. You can also pass the absolute path to a local checkout as the source.
 
-## 이렇게 사용하세요
+| Scope | How to install | Where Codex finds the skills | Installation record |
+|---|---|---|---|
+| Current project | Run either command in the project | `.agents/skills/` | `skills-lock.json` |
+| All projects | Add `--global` to the command | `~/.agents/skills/` | `~/.agents/.skill-lock.json` |
 
-### 1. `poteto-grill`로 동작 정하기
+Running a project install from `~` creates a project record at `~/skills-lock.json`. Manage that installation from `~` without `--global`.
 
-```text
-$poteto-grill 프로필 편집 화면에서 저장을 연달아 눌렀을 때 어떻게 처리할지 정하자.
-기존 저장 흐름부터 살펴보고, 내가 결정할 것만 물어봐. 아직 코드는 수정하지 마.
+```bash
+# Preview the catalog before installing.
+npx --yes skills@1.5.26 add gaeng2y/swift-engineering-skills --list
+
+# Check the installation, then start a new session in your project.
+npx --yes skills@1.5.26 list --agent codex
 ```
 
-감자는 현재 코드에서 저장 요청이 언제 시작되고 끝나는지 확인합니다. 기존 동작만으로 결정할 수 없는 부분을 묻고, 답을 관찰 가능한 완료 조건으로 정리합니다. 예를 들어 “저장 중 다시 눌러도 요청은 한 번만 전송된다”, “실패하면 입력을 유지하고 다시 저장할 수 있다”처럼 정합니다.
+For a global installation, add `--global` to the list command.
 
-### 2. `poteto-tdd`로 합의한 동작 구현하기
+### Install as a plugin
 
-같은 대화에서 방금 정한 조건을 넘겨주세요. 요구사항이 이미 분명하면 이 단계부터 시작해도 됩니다.
+You can also install Poteto through your client's marketplace. Choose one installation method per client to avoid duplicate skills.
 
-```text
-$poteto-tdd 방금 합의한 두 조건을 구현해줘. 저장 요청이 끝나기 전에 두 번 눌러서
-지금 어떤 테스트가 실패하는지 먼저 보고, 고친 뒤 같은 테스트를 다시 실행해줘.
+**Codex CLI**
+
+```bash
+codex plugin marketplace add gaeng2y/swift-engineering-skills
+codex plugin add poteto@swift-engineering-skills
 ```
 
-결과에서 어떤 입력으로 실패를 재현했는지, 수정 후 어떤 테스트가 통과했는지 볼 수 있습니다. 실패를 재현하지 못했거나 테스트를 실행할 수 없었다면 그 이유를 남깁니다.
+**Claude Code** · Run inside a Claude session.
 
-설계부터 구현·리뷰·검증까지 한 번에 맡길 때는 `$poteto-work 프로필 중복 저장을 고치고 요구사항별 결과를 알려줘`처럼 요청하세요. Claude 플러그인에서는 `/poteto:poteto-grill`, `/poteto:poteto-tdd`로 호출합니다.
+```text
+/plugin marketplace add https://github.com/gaeng2y/swift-engineering-skills
+/plugin install poteto@claude-swift-engineering
+```
 
-[Poteto 스킬별 사용법과 삭제 방법](plugins/poteto/README.md) · [Claude 설치·전체 Swift 스킬 목록·개발 안내](docs/distribution.md) · [MIT 라이선스](LICENSE)
+To add a supporting bundle, substitute its name for `poteto` in the install command. The original Claude agents and optional hooks are documented in the [Claude workflow guide](docs/claude-workflows.md).
+
+## Update and uninstall
+
+For an `npx skills` install, repeat the original `add` command with the same source, agents, skill names, and scope to update. To uninstall Poteto, run the following in the directory where you installed it. Add `--global` if you used it during installation.
+
+```bash
+npx --yes skills@1.5.26 remove \
+  poteto-work poteto-grill poteto-tdd poteto-review poteto-prove poteto-verify --yes
+```
+
+This removes the matching names across agents in that scope. If you installed Poteto 0.1.0, see the [rename from poteto-girll to poteto-grill](plugins/poteto/README.md#upgrading-from-010).
+
+<details>
+<summary><strong>Remove all 43 skills from this repository</strong></summary>
+
+Run this in the original installation directory. For a global installation, add `--global` before `--yes`.
+
+```bash
+npx --yes skills@1.5.26 remove \
+  app-intents app-store-readiness apple-accessibility apple-build-tools \
+  apple-focus apple-media apple-notifications background-execution \
+  cloudkit-sync composable-architecture core-data foundation-models \
+  generating-swift-package-docs grdb haptics ios-26-platform ios-hig \
+  localization modern-swift sqlite-data storekit swift-architecture \
+  swift-diagnostics swift-formatting swift-networking swift-observability \
+  swift-performance swift-security swift-style swift-testing swiftdata \
+  swiftui-advanced swiftui-patterns uikit-integration urlsession-networking \
+  widgets-live-activities xctest-ui-testing \
+  poteto-work poteto-grill poteto-tdd poteto-prove poteto-verify poteto-review --yes
+```
+
+This removes the listed names from **all agents in the selected scope**, including shared copies, and updates the installation record. Other skill names are left alone. If you installed only a subset, CLI 1.5.26 removes the matching installed names.
+
+</details>
+
+For marketplace installs, use `codex plugin remove poteto@swift-engineering-skills` in Codex or `/plugin uninstall poteto@claude-swift-engineering` in Claude Code.
+
+## Poteto mode
+
+Start a new session in your Swift project. Call a skill by name for the stage you need. The examples below use Codex syntax. In the Claude plugin, use `/poteto:poteto-grill` and `/poteto:poteto-tdd`.
+
+**1. Agree on what should happen with `poteto-grill`.**
+
+```text
+$poteto-grill What should happen if someone taps Save twice while editing a profile?
+Trace the current save path, then ask me about the decisions the code leaves open.
+Hold off on implementation.
+```
+
+The agent checks how the screen handles an in-flight request and what happens to edits after a failure. You might agree that a second tap sends no second request and that a failed save keeps the draft available for retry.
+
+**2. Implement that agreement with `poteto-tdd`.**
+
+```text
+$poteto-tdd Implement those two conditions. Trigger a second tap while the first
+request is pending. Show the failing assertion, make the fix, and rerun the test.
+```
+
+Continue in the same conversation so the agreed conditions carry over. If the expected behavior is already clear, start directly with TDD. For a behavior-preserving refactor, the workflow first establishes a passing test and reruns it after the change.
+
+| Poteto skill | When to use it |
+|---|---|
+| `poteto-grill` | Turn a product decision into observable acceptance criteria. |
+| `poteto-tdd` | Reproduce a failure, implement the fix, and rerun the same test. |
+| `poteto-work` | Carry a feature, bug fix, or refactor from requirements through review and verification. |
+| `poteto-review` | Check a diff against the agreed behavior and project conventions. |
+| `poteto-prove` | Report the evidence for each requirement and what still needs checking. |
+| `poteto-verify` | Follow a user's route through an iOS simulator and record what appears on screen. |
+
+For the whole workflow, try `$poteto-work Fix duplicate profile saves and show how each requirement was verified.` A passing model test can demonstrate that one request was sent. To check what the person sees after tapping Save, use `poteto-verify` on the screen itself.
+
+## Supporting Swift skills
+
+Add a domain bundle when the task calls for it. For example, a profile form can use `swiftui-patterns` for view state and `swift-testing` for the regression test. Each bundle link opens its skill list and installation commands.
+
+| Bundle | Included skills |
+|---|---|
+| [swift-language](plugins/swift-language/README.md) (3) | `modern-swift`, `swift-style`, `swift-formatting` |
+| [swift-ui](plugins/swift-ui/README.md) (8) | `swiftui-patterns`, `swiftui-advanced`, `uikit-integration`, `ios-hig`, `apple-accessibility`, `apple-focus`, `haptics`, `localization` |
+| [swift-architecture](plugins/swift-architecture/README.md) (2) | `swift-architecture`, `composable-architecture` |
+| [swift-data](plugins/swift-data/README.md) (5) | `swiftdata`, `core-data`, `sqlite-data`, `grdb`, `cloudkit-sync` |
+| [swift-platform](plugins/swift-platform/README.md) (10) | `swift-networking`, `urlsession-networking`, `app-intents`, `widgets-live-activities`, `background-execution`, `apple-notifications`, `apple-media`, `storekit`, `foundation-models`, `ios-26-platform` |
+| [swift-quality](plugins/swift-quality/README.md) (9) | `swift-testing`, `xctest-ui-testing`, `swift-diagnostics`, `swift-observability`, `swift-performance`, `swift-security`, `apple-build-tools`, `app-store-readiness`, `generating-swift-package-docs` |
+
+[Full catalog and development checks](docs/distribution.md) · [Sources and credits](docs/source-review.md) · [MIT license](LICENSE)
